@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circle of Fire</title>
+<meta name="description" content="Interactive music theory reference: scales, key signatures, circle of fifths, intervals, and chords — all playable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Noto+Music&display=swap">
+<style>
+:root {
+  --bg: #eef0f4;
+  --surface: #ffffff;
+  --ink: #18203a;
+  --muted: #566079;
+  --line: #d3d8e3;
+  --accent: #cf440c;
+  --accent-soft: #fbe2d4;
+  --minor: #2a57c0;
+  --minor-soft: #dce5fa;
+  --key-w: #ffffff;
+  --key-b: #18203a;
+  --on-accent: #ffffff;
+  --wedge: rgba(207, 68, 12, 0.10);
+  --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --f-music: "Noto Music", "Segoe UI Symbol", "Apple Symbols", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b;
+    --surface: #1a1f2a;
+    --ink: #e8ebf3;
+    --muted: #9aa3b6;
+    --line: #2f3645;
+    --accent: #ff7a3d;
+    --accent-soft: #3a2219;
+    --minor: #86a6ff;
+    --minor-soft: #1f2a45;
+    --key-w: #e4e7ee;
+    --key-b: #0a0c11;
+    --on-accent: #1a0d06;
+    --wedge: rgba(255, 122, 61, 0.13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b;
+  --surface: #1a1f2a;
+  --ink: #e8ebf3;
+  --muted: #9aa3b6;
+  --line: #2f3645;
+  --accent: #ff7a3d;
+  --accent-soft: #3a2219;
+  --minor: #86a6ff;
+  --minor-soft: #1f2a45;
+  --key-w: #e4e7ee;
+  --key-b: #0a0c11;
+  --on-accent: #1a0d06;
+  --wedge: rgba(255, 122, 61, 0.13);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--surface);
+}
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+header.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+header.top .wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 10px;
+}
+.brand {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand svg { flex: none; }
+nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: none;
+  flex: 1;
+}
+nav::-webkit-scrollbar { display: none; }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+nav a:hover { color: var(--ink); background: var(--bg); }
+nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.theme-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.theme-btn:hover { border-color: var(--ink); }
+main { padding-block: 28px 64px; }
+section[data-page] {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+h1, h2, h3 {
+  font-family: var(--f-display);
+  text-wrap: balance;
+  margin: 0;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+h2 { font-size: 1.6rem; font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+.lede {
+  max-width: 65ch;
+  color: var(--muted);
+  margin: 6px 0 0;
+  font-size: 1.05rem;
+}
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 18px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+button, select { font: inherit; }
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn:hover { border-color: var(--ink); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.btn.primary:hover { filter: brightness(1.07); }
+.btn:focus-visible,
+select:focus-visible,
+nav a:focus-visible,
+.cell:focus-visible,
+#wheel:focus-visible,
+.seg button:focus-visible,
+.theme-btn:focus-visible {
+  outline: 3px solid var(--minor);
+  outline-offset: 2px;
+}
+select {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-weight: 700;
+}
+label.ctl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  font-family: var(--f-mono);
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  min-width: 2.6em;
+  text-align: center;
+}
+.chip.tonic {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.chip.alt {
+  background: var(--minor-soft);
+  border-color: var(--minor);
+  color: var(--minor);
+}
+.muted { color: var(--muted); }
+.small { font-size: 0.88rem; }
+.mono { font-family: var(--f-mono); }
+.music { font-family: var(--f-music); }
+
+/* tables */
+.tscroll { overflow-x: auto; min-width: 0; }
+table.tbl {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+.tbl caption {
+  font-family: var(--f-display);
+  font-weight: 700;
+  text-align: left;
+  padding-bottom: 8px;
+  font-size: 1.05rem;
+}
+.tbl th, .tbl td {
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+.tbl th { background: var(--bg); font-weight: 700; }
+.tbl th[scope="row"] { text-align: right; color: var(--muted); }
+.cell {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+  width: 100%;
+}
+.cell:hover { background: var(--accent-soft); }
+.cell.sel {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+td.minorc .cell { color: var(--minor); }
+td.minorc .cell.sel {
+  background: var(--minor);
+  color: var(--surface);
+}
+.tbl tr.spell td {
+  font-family: var(--f-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* piano */
+.piano {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+.wk { fill: var(--key-w); stroke: var(--line); stroke-width: 1; }
+.bk { fill: var(--key-b); }
+.wk.hit, .bk.hit { fill: var(--accent); }
+.wk.hit2, .bk.hit2 { fill: var(--minor); }
+.plab {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 600;
+  fill: var(--on-accent);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.bk-lab { font-size: 7.5px; }
+.hit2lab { fill: var(--surface); }
+
+/* staff */
+.staff {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  display: block;
+}
+.staff line { stroke: var(--ink); stroke-width: 1; }
+.staff text { fill: var(--ink); font-family: var(--f-music); }
+
+/* steps diagram */
+.steps {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+.steps .num {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 17px;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.steps .w {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.steps .h {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+}
+.steps .x {
+  stroke: var(--minor);
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-dasharray: 4 3;
+}
+.steps .lab {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+.steps .nn {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+.steps .nn.raised { fill: var(--minor); }
+
+/* home */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  line-height: 0.95;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero-wheel {
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.tile .glyph {
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.tile p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.9rem;
+  align-items: center;
+}
+.legend svg { vertical-align: middle; }
+
+/* circle page */
+.circle-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.wheel-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+#wheel {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 50%;
+}
+#wheel.dragging { cursor: grabbing; }
+#wheel .ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+#wheel .disc { fill: var(--surface); }
+#wheel .wedge {
+  fill: var(--wedge);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+#wheel .tick {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+#wheel .maj {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 19px;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  cursor: pointer;
+}
+#wheel .sig {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  fill: var(--muted);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+#wheel .min {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 14px;
+  fill: var(--minor);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  cursor: pointer;
+}
+#wheel .k.on .maj {
+  fill: var(--accent);
+  font-size: 23px;
+  font-weight: 800;
+}
+#wheel .k.on .min,
+#wheel .k.near .min { font-weight: 700; }
+#wheel .k.on .sig { fill: var(--accent); }
+#wheel .rn {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--accent);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+#wheel .rn.mi { fill: var(--minor); }
+#wheel .hub {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  fill: var(--muted);
+  text-anchor: middle;
+  letter-spacing: 0.1em;
+}
+.keycard h2 .q { color: var(--accent); }
+.chordrow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.chordbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 7px 2px;
+  cursor: pointer;
+  font: inherit;
+}
+.chordbtn:hover { border-color: var(--accent); }
+.chordbtn .rn2 {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.chordbtn b {
+  font-family: var(--f-display);
+  font-size: 0.98rem;
+}
+.chordbtn.in {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.hint {
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.quiz-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+}
+.quiz-opts .btn {
+  justify-content: center;
+  padding: 8px 4px;
+  font-family: var(--f-mono);
+}
+.quiz-opts .btn.right {
+  background: #2f9e5b;
+  border-color: #2f9e5b;
+  color: #fff;
+}
+.quiz-opts .btn.wrong {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.feedback {
+  min-height: 1.5em;
+  font-weight: 700;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-block: 0 30px;
+}
+
+@media (max-width: 820px) {
+  .hero, .circle-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero-wheel { max-width: 260px; }
+}
+@media (max-width: 480px) {
+  header.top .wrap { gap: 10px; }
+  .brand span { display: none; }
+  .chordrow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+  .tile:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Circle of Fire home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="10.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="13" cy="2.8" r="3.2" fill="var(--accent)"/>
+      </svg>
+      <span>Circle of Fire</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#scales">Scales</a>
+      <a href="#keys">Key signatures</a>
+      <a href="#circle">Circle of fifths</a>
+      <a href="#intervals">Intervals</a>
+      <a href="#chords">Chords</a>
+    </nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section data-page="home">
+  <div class="hero">
+    <div class="stack">
+      <div class="eyebrow">Music theory reference</div>
+      <h1>Circle of <em>Fire</em></h1>
+      <p class="lede">Every chart from the one-page theory sheet, made playable. Spell any scale, find any key signature, spin the circle of fifths, and hear every interval and chord.</p>
+      <div class="row">
+        <a class="btn primary" href="#circle">Spin the circle</a>
+        <a class="btn" href="#scales">Start with scales</a>
+      </div>
+    </div>
+    <svg class="hero-wheel" viewBox="0 0 200 200" aria-hidden="true" id="mini-wheel"></svg>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="#scales">
+      <span class="glyph">W W H W W W H</span>
+      <h3>Scales</h3>
+      <p>Major, natural, harmonic and melodic minor, built from whole and half steps.</p>
+    </a>
+    <a class="tile" href="#keys">
+      <span class="glyph">F C G D A E B</span>
+      <h3>Key signatures</h3>
+      <p>The order of sharps and flats, with every major key and its relative minor.</p>
+    </a>
+    <a class="tile" href="#circle">
+      <span class="glyph">C → G → D → A</span>
+      <h3>Circle of fifths</h3>
+      <p>Drag the wheel. The key at the top shows its signature, scale and chords.</p>
+    </a>
+    <a class="tile" href="#intervals">
+      <span class="glyph">m3 = 3 half steps</span>
+      <h3>Intervals</h3>
+      <p>Diminished to augmented, counted in half steps, plus an ear-training quiz.</p>
+    </a>
+    <a class="tile" href="#chords">
+      <span class="glyph">R · 3 · 5 · 7</span>
+      <h3>Chords</h3>
+      <p>Triads and seventh chords on any root, spelled and played.</p>
+    </a>
+  </div>
+  <div class="legend">
+    <span>
+      <svg width="34" height="18" viewBox="0 0 34 18">
+        <path d="M3 15 Q17 0 31 15" style="stroke:var(--accent);stroke-width:2.2;fill:none"/>
+      </svg>
+      half step (1 semitone)
+    </span>
+    <span>
+      <svg width="34" height="18" viewBox="0 0 34 18">
+        <path d="M3 16 L17 2 L31 16" style="stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linejoin:round"/>
+      </svg>
+      whole step (2 semitones)
+    </span>
+    <span class="small">Tap any play button to hear it. Turn your sound on.</span>
+  </div>
+</section>
+
+<!-- SCALES -->
+<section data-page="scales" hidden>
+  <div>
+    <div class="eyebrow">Scales</div>
+    <h1>Steps that make a scale</h1>
+    <p class="lede">A scale is a pattern of whole and half steps. Change the starting note and the pattern stays the same; only the spelling changes.</p>
+  </div>
+  <div class="row">
+    <label class="ctl" for="sc-tonic">Tonic
+      <select id="sc-tonic"></select>
+    </label>
+    <div class="seg" id="sc-type" role="group" aria-label="Scale type">
+      <button type="button" data-t="major" aria-pressed="true">Major</button>
+      <button type="button" data-t="natural" aria-pressed="false">Natural minor</button>
+      <button type="button" data-t="harmonic" aria-pressed="false">Harmonic minor</button>
+      <button type="button" data-t="melodic" aria-pressed="false">Melodic minor</button>
+    </div>
+  </div>
+  <div class="card stack">
+    <div class="row" style="justify-content:space-between">
+      <h2 id="sc-title">C major</h2>
+      <div class="row">
+        <button class="btn primary" id="sc-play" type="button">▶ Play scale</button>
+        <button class="btn" id="sc-chord" type="button">Play tonic chord</button>
+      </div>
+    </div>
+    <svg id="sc-steps" class="steps" viewBox="0 0 400 120" role="img" aria-label="Step pattern"></svg>
+    <div id="sc-desc" class="muted"></div>
+    <div id="sc-piano"></div>
+  </div>
+  <div class="grid2">
+    <div class="card stack">
+      <h3>Harmonic minor</h3>
+      <p class="muted" style="margin:0">Start with natural minor and raise the 7th scale degree one half step. That creates a leading tone and a gap of 1½ steps between 6 and 7.</p>
+    </div>
+    <div class="card stack">
+      <h3>Melodic minor</h3>
+      <p class="muted" style="margin:0">Going up, raise the 6th and 7th scale degrees one half step. Coming down, play the natural minor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KEYS -->
+<section data-page="keys" hidden>
+  <div>
+    <div class="eyebrow">Key signatures</div>
+    <h1>Order of sharps and flats</h1>
+    <p class="lede">Sharps always enter in the order F C G D A E B. Flats come in the reverse order, B E A D G C F. Tap any key to see its signature and hear its scale.</p>
+  </div>
+  <div class="card tscroll"><table class="tbl" id="tbl-sharps"></table></div>
+  <div class="card tscroll"><table class="tbl" id="tbl-flats"></table></div>
+  <div class="card grid2" id="key-detail"></div>
+  <p class="muted small" style="margin:0">Memory aid: <b>F</b>ather <b>C</b>harles <b>G</b>oes <b>D</b>own <b>A</b>nd <b>E</b>nds <b>B</b>attle for sharps; read it backwards for flats. Last sharp + a half step = the major key. Second-to-last flat = the major key.</p>
+</section>
+
+<!-- CIRCLE -->
+<section data-page="circle" hidden>
+  <div>
+    <div class="eyebrow">Circle of fifths</div>
+    <h1>Spin the circle</h1>
+    <p class="lede">Clockwise, each key is a perfect fifth higher and adds one sharp. Counter-clockwise adds one flat. Drag the wheel, tap a key, or use the arrow keys. The shaded window shows the six chords that live in the key at the top.</p>
+  </div>
+  <div class="circle-layout">
+    <div class="wheel-box">
+      <svg id="wheel" viewBox="-40 -40 480 480" tabindex="0" role="slider" aria-label="Circle of fifths" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" aria-valuetext="C major">
+        <circle class="disc" cx="200" cy="200" r="236"/>
+        <path class="wedge" id="wedge"/>
+        <circle class="ring" cx="200" cy="200" r="138"/>
+        <g id="wheel-keys"></g>
+        <g id="wheel-rn"></g>
+        <text class="hub" x="200" y="196">MAJOR OUTSIDE</text>
+        <text class="hub" x="200" y="212">MINOR INSIDE</text>
+      </svg>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="cw-down" type="button">◀ Add a flat</button>
+        <button class="btn" id="cw-up" type="button">Add a sharp ▶</button>
+      </div>
+      <p class="hint">Window: I · IV · V on the outside, ii · iii · vi on the inside.</p>
+    </div>
+    <div class="card keycard stack" id="keycard" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- INTERVALS -->
+<section data-page="intervals" hidden>
+  <div>
+    <div class="eyebrow">Intervals</div>
+    <h1>Intervals in half steps</h1>
+    <p class="lede">An interval has a number (count the letter names) and a quality. Seconds, thirds, sixths and sevenths can be diminished, minor, major or augmented. Fourths, fifths and octaves are diminished, perfect or augmented.</p>
+  </div>
+  <div class="row">
+    <label class="ctl" for="iv-root">From
+      <select id="iv-root"></select>
+    </label>
+    <span class="muted small">Tap a number to spell and hear that interval.</span>
+  </div>
+  <div class="grid2">
+    <div class="card tscroll"><table class="tbl" id="tbl-iv1"></table></div>
+    <div class="card tscroll"><table class="tbl" id="tbl-iv2"></table></div>
+  </div>
+  <div class="card stack" id="iv-detail"></div>
+  <div class="card stack">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div class="eyebrow">Ear training</div>
+        <h2>Name that interval</h2>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="qz-new" type="button">▶ New interval</button>
+        <button class="btn" id="qz-again" type="button">Hear again</button>
+      </div>
+    </div>
+    <div class="quiz-opts" id="qz-opts"></div>
+    <div class="row" style="justify-content:space-between">
+      <div class="feedback" id="qz-fb" aria-live="polite"></div>
+      <div class="mono small muted" id="qz-score">0 / 0</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHORDS -->
+<section data-page="chords" hidden>
+  <div>
+    <div class="eyebrow">Chords</div>
+    <h1>Triads and seventh chords</h1>
+    <p class="lede">A triad stacks a root, third and fifth (1-3-5). A seventh chord adds a seventh on top (1-3-5-7). The quality of each interval above the root names the chord.</p>
+  </div>
+  <div class="row">
+    <label class="ctl" for="ch-root">Root
+      <select id="ch-root"></select>
+    </label>
+    <span class="muted small">Tap a chord name to hear it.</span>
+  </div>
+  <div class="card tscroll"><table class="tbl" id="tbl-triads"></table></div>
+  <div class="card tscroll"><table class="tbl" id="tbl-sevenths"></table></div>
+  <div class="card stack" id="ch-detail"></div>
+</section>
+
+</main>
+<footer class="wrap">Built from the <i>Circle of Fire</i> theory sheet. Interval numbers are half steps above the root.</footer>
+
+<script>
+/* ---------- note math ---------- */
+const LET = 'CDEFGAB';
+const BASE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const P = s => ({
+  L: s[0],
+  a: (s.slice(1).match(/#|♯/g) || []).length - (s.slice(1).match(/b|♭/g) || []).length
+});
+const N = n => n.L + (n.a > 0 ? '♯'.repeat(n.a) : '♭'.repeat(-n.a));
+const norm = x => {
+  x = ((x % 12) + 12) % 12;
+  return x > 6 ? x - 12 : x;
+};
+const mod = (x, m) => ((x % m) + m) % m;
+function up(n, steps, semis) {
+  const L = LET[(LET.indexOf(n.L) + steps) % 7];
+  return { L, a: norm(BASE[n.L] + n.a + semis - BASE[L]) };
+}
+function rootMidi(n) {
+  return 60 + mod(BASE[n.L] + n.a, 12);
+}
+const SCALES = {
+  major: { name: 'major', steps: [2, 2, 1, 2, 2, 2, 1] },
+  natural: { name: 'natural minor', steps: [2, 1, 2, 2, 1, 2, 2] },
+  harmonic: { name: 'harmonic minor', steps: [2, 1, 2, 2, 1, 3, 1] },
+  melodic: { name: 'melodic minor', steps: [2, 1, 2, 2, 2, 2, 1] }
+};
+function buildScale(t, steps) {
+  let c = 0;
+  const out = [{ n: t, m: rootMidi(t), c: 0 }];
+  steps.forEach((s, i) => {
+    c += s;
+    out.push({
+      n: up(t, (i + 1) % 7 === 0 ? 7 : i + 1, c),
+      m: rootMidi(t) + c,
+      c
+    });
+  });
+  return out;
+}
+const ROOTS = ['C', 'C#', 'Db', 'D', 'D#', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'G#', 'Ab', 'A', 'A#', 'Bb', 'B', 'Cb'];
+const pretty = s => N(P(s));
+
+/* ---------- audio ---------- */
+let ctx = null;
+function ac() {
+  if (!ctx) {
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return null;
+    ctx = new A();
+  }
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+function tone(m, t, d, v) {
+  const c = ac();
+  if (!c) return;
+  v = v || 0.16;
+  const f = 440 * Math.pow(2, (m - 69) / 12);
+  const o = c.createOscillator();
+  const o2 = c.createOscillator();
+  const g = c.createGain();
+  const g2 = c.createGain();
+  const lp = c.createBiquadFilter();
+  o.type = 'triangle';
+  o2.type = 'sine';
+  o.frequency.value = f;
+  o2.frequency.value = f * 2;
+  g2.gain.value = 0.22;
+  lp.type = 'lowpass';
+  lp.frequency.value = 2600;
+  o.connect(lp);
+  o2.connect(g2);
+  g2.connect(lp);
+  lp.connect(g);
+  g.connect(c.destination);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(v, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(v * 0.45, t + 0.28);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.start(t);
+  o2.start(t);
+  o.stop(t + d + 0.05);
+  o2.stop(t + d + 0.05);
+}
+function seq(ms, step) {
+  const c = ac();
+  if (!c) return;
+  step = step || 0.3;
+  let t = c.currentTime + 0.05;
+  ms.forEach(m => {
+    tone(m, t, Math.max(0.5, step * 1.8));
+    t += step;
+  });
+  return t;
+}
+function chord(ms, d, at) {
+  const c = ac();
+  if (!c) return;
+  const t = at != null ? at : c.currentTime + 0.05;
+  ms.forEach(m => tone(m, t, d || 1.5, 0.12));
+}
+function progression(chords, gap) {
+  const c = ac();
+  if (!c) return;
+  let t = c.currentTime + 0.05;
+  chords.forEach(ch => {
+    chord(ch, gap * 1.15, t);
+    t += gap;
+  });
+}
+function blip() {
+  if (!ctx || ctx.state !== 'running') return;
+  const t = ctx.currentTime;
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = 'sine';
+  o.frequency.value = 1500;
+  g.gain.setValueAtTime(0.025, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+  o.connect(g);
+  g.connect(ctx.destination);
+  o.start(t);
+  o.stop(t + 0.05);
+}
+
+/* ---------- drawing helpers ---------- */
+function piano(hits, alt) {
+  alt = alt || new Set();
+  const lo = 60, hi = 84, W = 24;
+  let x = 0, wh = '', bl = '';
+  for (let m = lo; m <= hi; m++) {
+    const pc = m % 12;
+    const isB = [1, 3, 6, 8, 10].includes(pc);
+    if (!isB) {
+      const h = hits.has(m);
+      wh += `<rect class="wk${h ? (alt.has(m) ? ' hit2' : ' hit') : ''}" x="${x}" y="0" width="${W}" height="96" rx="3"/>`;
+      if (h) {
+        wh += `<text class="plab${alt.has(m) ? ' hit2lab' : ''}" x="${x + W / 2}" y="86">${hits.get(m)}</text>`;
+      } else if (pc === 0) {
+        wh += `<text class="plab" style="fill:var(--muted)" x="${x + W / 2}" y="86">C${Math.floor(m / 12) - 1}</text>`;
+      }
+      x += W;
+    } else {
+      const h = hits.has(m);
+      const bx = x - 7;
+      bl += `<rect class="bk${h ? (alt.has(m) ? ' hit2' : ' hit') : ''}" x="${bx}" y="0" width="14" height="58" rx="2"/>`;
+      if (h) {
+        bl += `<text class="plab bk-lab${alt.has(m) ? ' hit2lab' : ''}" x="${bx + 7}" y="52">${hits.get(m)}</text>`;
+      }
+    }
+  }
+  return `<svg class="piano" viewBox="-1 -1 ${x + 2} 98" role="img" aria-label="Keyboard showing ${[...hits.values()].join(' ')}">${wh}${bl}</svg>`;
+}
+const SH = [8, 5, 9, 6, 3, 7, 4];
+const FL = [4, 7, 3, 6, 2, 5, 1];
+const SHN = ['F', 'C', 'G', 'D', 'A', 'E', 'B'];
+const FLN = ['B', 'E', 'A', 'D', 'G', 'C', 'F'];
+function sigText(s) {
+  if (!s) return 'No sharps or flats';
+  const n = Math.abs(s);
+  const names = (s > 0 ? SHN : FLN).slice(0, n).map(l => l + (s > 0 ? '♯' : '♭'));
+  return `${n} ${s > 0 ? (n > 1 ? 'sharps' : 'sharp') : (n > 1 ? 'flats' : 'flat')}: ${names.join(' ')}`;
+}
+function staff(s) {
+  const n = Math.abs(s);
+  const w = 66 + Math.max(n, 1) * 15 + 14;
+  let o = `<svg class="staff" viewBox="0 0 ${w} 84" role="img" aria-label="${sigText(s)}" style="max-width:${Math.round(w * 1.45)}px">`;
+  for (let k = 0; k < 5; k++) {
+    o += `<line x1="2" x2="${w - 2}" y1="${22 + k * 10}" y2="${22 + k * 10}"/>`;
+  }
+  o += `<text x="6" y="52" font-size="40">𝄞</text>`;
+  const arr = s > 0 ? SH : FL;
+  const ch = s > 0 ? '♯' : '♭';
+  for (let k = 0; k < n; k++) {
+    const y = 62 - arr[k] * 5;
+    o += `<text x="${50 + k * 15}" y="${y}" font-size="40">${ch}</text>`;
+  }
+  return o + '</svg>';
+}
+function chipList(notes, cls) {
+  return '<div class="chips">' + notes.map((n, i) =>
+    `<span class="chip ${cls ? cls(i) : ''}">${n}</span>`
+  ).join('') + '</div>';
+}
+
+/* ---------- key data ---------- */
+const CIRCLE = [
+  { M: ['C'], m: ['A'], s: [0] },
+  { M: ['G'], m: ['E'], s: [1] },
+  { M: ['D'], m: ['B'], s: [2] },
+  { M: ['A'], m: ['F#'], s: [3] },
+  { M: ['E'], m: ['C#'], s: [4] },
+  { M: ['B', 'Cb'], m: ['G#', 'Ab'], s: [5, -7] },
+  { M: ['F#', 'Gb'], m: ['D#', 'Eb'], s: [6, -6] },
+  { M: ['C#', 'Db'], m: ['A#', 'Bb'], s: [7, -5] },
+  { M: ['Ab'], m: ['F'], s: [-4] },
+  { M: ['Eb'], m: ['C'], s: [-3] },
+  { M: ['Bb'], m: ['G'], s: [-2] },
+  { M: ['F'], m: ['D'], s: [-1] }
+];
+const SIGOF = {};
+CIRCLE.forEach(k => {
+  k.M.forEach((M, j) => {
+    SIGOF[M] = k.s[j];
+    SIGOF[k.m[j] + 'm'] = k.s[j];
+  });
+});
+const QUAL = ['', 'm', 'm', '', '', 'm', '°'];
+const RN = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'];
+function diatonic(sc) {
+  const ms = sc.slice(0, 7).map(x => x.m);
+  const ms2 = ms.concat(ms.map(x => x + 12));
+  return sc.slice(0, 7).map((x, i) => ({
+    name: N(x.n) + QUAL[i],
+    rn: RN[i],
+    m: [ms2[i], ms2[i + 2], ms2[i + 4]],
+    notes: [sc[i % 7].n, sc[(i + 2) % 7].n, sc[(i + 4) % 7].n].map(N)
+  }));
+}
+
+/* ---------- router ---------- */
+const PAGES = ['home', 'scales', 'keys', 'circle', 'intervals', 'chords'];
+function route() {
+  let h = location.hash.slice(1);
+  if (!PAGES.includes(h)) h = 'home';
+  document.querySelectorAll('section[data-page]').forEach(s => {
+    s.hidden = s.dataset.page !== h;
+  });
+  document.querySelectorAll('nav a').forEach(a => {
+    if (a.getAttribute('href') === '#' + h) {
+      a.setAttribute('aria-current', 'page');
+    } else {
+      a.removeAttribute('aria-current');
+    }
+  });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- theme ---------- */
+const themeBtn = document.getElementById('theme-toggle');
+function applyTheme(t) {
+  if (t === 'dark' || t === 'light') {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('cof-theme', t);
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.removeItem('cof-theme');
+  }
+}
+(function initTheme() {
+  const saved = localStorage.getItem('cof-theme');
+  if (saved) applyTheme(saved);
+})();
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  if (!cur) {
+    applyTheme(prefersDark ? 'light' : 'dark');
+  } else if (cur === 'dark') {
+    applyTheme('light');
+  } else {
+    applyTheme(null); // back to system
+  }
+});
+
+/* ---------- home mini wheel ---------- */
+(function () {
+  const el = document.getElementById('mini-wheel');
+  let o = '<circle cx="100" cy="100" r="96" fill="var(--surface)" stroke="var(--line)"/><circle cx="100" cy="100" r="64" fill="none" stroke="var(--ink)" stroke-width="1.5"/><g id="mini-g">';
+  CIRCLE.forEach((k, i) => {
+    const a = i * Math.PI / 6;
+    const x = 100 + 82 * Math.sin(a);
+    const y = 100 - 82 * Math.cos(a);
+    const x2 = 100 + 48 * Math.sin(a);
+    const y2 = 100 - 48 * Math.cos(a);
+    o += `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" style="font-family:var(--f-display);font-weight:700;font-size:13px;fill:${i ? 'var(--ink)' : 'var(--accent)'}">${pretty(k.M[0])}</text>`;
+    o += `<text x="${x2}" y="${y2}" text-anchor="middle" dominant-baseline="middle" style="font-family:var(--f-display);font-size:9.5px;fill:var(--minor)">${pretty(k.m[0])}m</text>`;
+  });
+  el.innerHTML = o + '</g>';
+})();
+
+/* ---------- scales page ---------- */
+const scState = { t: 'C', type: 'major' };
+const scSel = document.getElementById('sc-tonic');
+scSel.innerHTML = ROOTS.map(r => `<option value="${r}">${pretty(r)}</option>`).join('');
+function stepsSVG(steps, notes, raised) {
+  const X = i => 28 + i * 49;
+  let o = '';
+  steps.forEach((s, i) => {
+    const a = X(i) + 9;
+    const b = X(i + 1) - 9;
+    const mid = (a + b) / 2;
+    if (s === 2) {
+      o += `<path class="w" d="M${a} 58 L${mid} 30 L${b} 58"/><text class="lab" x="${mid}" y="20">W</text>`;
+    } else if (s === 1) {
+      o += `<path class="h" d="M${a} 58 Q${mid} 36 ${b} 58"/><text class="lab" x="${mid}" y="36">H</text>`;
+    } else {
+      o += `<path class="x" d="M${a} 58 L${mid} 22 L${b} 58"/><text class="lab" x="${mid}" y="13">1½</text>`;
+    }
+  });
+  for (let i = 0; i < 8; i++) {
+    o += `<text class="num" x="${X(i)}" y="80">${i + 1}</text>`;
+    o += `<text class="nn${raised && raised.includes(i) ? ' raised' : ''}" x="${X(i)}" y="102">${notes[i]}</text>`;
+  }
+  return o;
+}
+function renderScale() {
+  const t = P(scState.t);
+  const S = SCALES[scState.type];
+  const sc = buildScale(t, S.steps);
+  const names = sc.map(x => N(x.n));
+  const raised = scState.type === 'harmonic' ? [6] : scState.type === 'melodic' ? [5, 6] : [];
+  document.getElementById('sc-title').textContent = `${N(t)} ${S.name}`;
+  document.getElementById('sc-steps').innerHTML = stepsSVG(S.steps, names, raised);
+  let desc = `Pattern: ${S.steps.map(s => s === 2 ? 'W' : s === 1 ? 'H' : '1½').join(' ')}`;
+  if (scState.type === 'melodic') {
+    const nat = buildScale(t, SCALES.natural.steps).map(x => N(x.n)).reverse();
+    desc += `. Descending (natural minor): ${nat.join(' ')}`;
+  }
+  const key = scState.type === 'major' ? N(t) : N(t) + 'm';
+  const sig = SIGOF[key.replace(/♯/g, '#').replace(/♭/g, 'b')];
+  if (sig !== undefined) {
+    desc += `. Key signature: ${sigText(sig)}.`;
+  } else {
+    desc += '. This key is theoretical: its signature would need double sharps or flats. Try the enharmonic spelling.';
+  }
+  document.getElementById('sc-desc').textContent = desc;
+  const hits = new Map();
+  const alt = new Set();
+  sc.forEach((x, i) => {
+    hits.set(x.m, N(x.n));
+    if (raised.includes(i)) alt.add(x.m);
+  });
+  document.getElementById('sc-piano').innerHTML = piano(hits, alt);
+  scState.sc = sc;
+}
+scSel.addEventListener('change', () => {
+  scState.t = scSel.value;
+  renderScale();
+});
+document.querySelectorAll('#sc-type button').forEach(b => {
+  b.addEventListener('click', () => {
+    scState.type = b.dataset.t;
+    document.querySelectorAll('#sc-type button').forEach(x => {
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    if (scState.type !== 'major' && scState.t === 'C') {
+      scState.t = 'A';
+      scSel.value = 'A';
+    }
+    if (scState.type === 'major' && scState.t === 'A') {
+      scState.t = 'C';
+      scSel.value = 'C';
+    }
+    renderScale();
+  });
+});
+document.getElementById('sc-play').addEventListener('click', () => {
+  const ms = scState.sc.map(x => x.m);
+  if (scState.type === 'melodic') {
+    const nat = buildScale(P(scState.t), SCALES.natural.steps).map(x => x.m).reverse().slice(1);
+    seq(ms.concat(nat), 0.28);
+  } else {
+    seq(ms, 0.3);
+  }
+});
+document.getElementById('sc-chord').addEventListener('click', () => {
+  const s = scState.sc;
+  chord([s[0].m, s[2].m, s[4].m]);
+});
+
+/* ---------- keys page ---------- */
+const KS = {
+  sharps: {
+    acc: ['none', 'F', 'C', 'G', 'D', 'A', 'E', 'B'],
+    M: ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'],
+    m: ['A', 'E', 'B', 'F#', 'C#', 'G#', 'D#', 'A#'],
+    label: 'Sharps',
+    cap: 'Order of sharps / key signature'
+  },
+  flats: {
+    acc: ['none', 'B', 'E', 'A', 'D', 'G', 'C', 'F'],
+    M: ['C', 'F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Cb'],
+    m: ['A', 'D', 'G', 'C', 'F', 'Bb', 'Eb', 'Ab'],
+    label: 'Flats',
+    cap: 'Order of flats / key signature'
+  }
+};
+let keySel = { t: 'G', minor: false };
+function keyTable(id, d) {
+  const tb = document.getElementById(id);
+  let h = `<caption>${d.cap}</caption><tr><th scope="row">${d.label}</th>`;
+  h += d.acc.map(a => `<th>${a === 'none' ? 'none' : pretty(a)}</th>`).join('') + '</tr>';
+  h += `<tr><th scope="row">Major</th>`;
+  h += d.M.map(k => `<td><button class="cell" type="button" data-k="${k}" data-mi="0">${pretty(k)}</button></td>`).join('') + '</tr>';
+  h += `<tr><th scope="row">minor</th>`;
+  h += d.m.map(k => `<td class="minorc"><button class="cell" type="button" data-k="${k}" data-mi="1">${pretty(k)}m</button></td>`).join('') + '</tr>';
+  tb.innerHTML = h;
+}
+keyTable('tbl-sharps', KS.sharps);
+keyTable('tbl-flats', KS.flats);
+function renderKey() {
+  const t = P(keySel.t);
+  const mi = keySel.minor;
+  const sc = buildScale(t, mi ? SCALES.natural.steps : SCALES.major.steps);
+  const sig = SIGOF[keySel.t + (mi ? 'm' : '')];
+  const rel = mi ? up(t, 2, 3) : up(t, 5, 9);
+  const hits = new Map();
+  sc.forEach(x => hits.set(x.m, N(x.n)));
+  document.getElementById('key-detail').innerHTML = `
+    <div class="stack">
+      <div>
+        <div class="eyebrow">${mi ? 'Minor key' : 'Major key'}</div>
+        <h2>${N(t)} ${mi ? 'minor' : 'major'}</h2>
+        <p class="muted" style="margin:4px 0 0">Relative ${mi ? 'major' : 'minor'}: <b>${N(rel)} ${mi ? 'major' : 'minor'}</b></p>
+      </div>
+      ${staff(sig)}
+      <div class="small muted">${sigText(sig)}</div>
+    </div>
+    <div class="stack">
+      <h3>${mi ? 'Natural minor scale' : 'Major scale'}</h3>
+      ${chipList(sc.map(x => N(x.n)), i => i === 0 || i === 7 ? 'tonic' : '')}
+      ${piano(hits)}
+      <div class="row">
+        <button class="btn primary" id="kd-play" type="button">▶ Play scale</button>
+        <a class="btn" href="#circle" id="kd-circle">Find on the circle</a>
+      </div>
+    </div>`;
+  document.getElementById('kd-play').onclick = () => seq(sc.map(x => x.m), 0.3);
+  document.getElementById('kd-circle').onclick = () => {
+    const maj = mi ? N(rel) : N(t);
+    const raw = maj.replace(/♯/g, '#').replace(/♭/g, 'b');
+    CIRCLE.forEach((k, i) => {
+      const j = k.M.indexOf(raw);
+      if (j >= 0) {
+        pref[i] = j;
+        setTimeout(() => spinTo(i), 60);
+      }
+    });
+  };
+  document.querySelectorAll('#tbl-sharps .cell, #tbl-flats .cell').forEach(c => {
+    c.classList.toggle('sel', c.dataset.k === keySel.t && (c.dataset.mi === '1') === mi);
+  });
+}
+document.querySelectorAll('#tbl-sharps, #tbl-flats').forEach(tb => {
+  tb.addEventListener('click', e => {
+    const c = e.target.closest('.cell');
+    if (!c) return;
+    keySel = { t: c.dataset.k, minor: c.dataset.mi === '1' };
+    renderKey();
+    const t = P(keySel.t);
+    seq(buildScale(t, keySel.minor ? SCALES.natural.steps : SCALES.major.steps).map(x => x.m), 0.22);
+  });
+});
+
+/* ---------- circle page ---------- */
+const wheel = document.getElementById('wheel');
+const gK = document.getElementById('wheel-keys');
+const gR = document.getElementById('wheel-rn');
+const pref = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0];
+let rot = 0, cur = 0, anim = null;
+const pos = (r, deg) => {
+  const a = deg * Math.PI / 180;
+  return [200 + r * Math.sin(a), 200 - r * Math.cos(a)];
+};
+(function wedge() {
+  const a1 = -45, a2 = 45, r1 = 58, r2 = 226;
+  const [x1, y1] = pos(r2, a1);
+  const [x2, y2] = pos(r2, a2);
+  const [x3, y3] = pos(r1, a2);
+  const [x4, y4] = pos(r1, a1);
+  document.getElementById('wedge').setAttribute('d',
+    `M${x1} ${y1} A${r2} ${r2} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`);
+  [['IV', -30, 212], ['I', 0, 212], ['V', 30, 212], ['ii', -30, 72], ['vi', 0, 72], ['iii', 30, 72]]
+    .forEach(([t, a, r], i) => {
+      const [x, y] = pos(r, a);
+      gR.insertAdjacentHTML('beforeend',
+        `<text class="rn${i > 2 ? ' mi' : ''}" x="${x}" y="${y}">${t}</text>`);
+    });
+})();
+const SV = 'http://www.w3.org/2000/svg';
+const refs = CIRCLE.map((k, i) => {
+  const g = document.createElementNS(SV, 'g');
+  g.setAttribute('class', 'k');
+  g.dataset.i = i;
+  const tick = document.createElementNS(SV, 'line');
+  tick.setAttribute('class', 'tick');
+  const M = document.createElementNS(SV, 'text');
+  M.setAttribute('class', 'maj');
+  M.dataset.i = i;
+  M.textContent = k.M.map(pretty).join(' / ');
+  const S = document.createElementNS(SV, 'text');
+  S.setAttribute('class', 'sig');
+  S.textContent = k.s.map(s => s === 0 ? '0♯ / 0♭' : Math.abs(s) + (s > 0 ? '♯' : '♭')).join(' / ');
+  const m = document.createElementNS(SV, 'text');
+  m.setAttribute('class', 'min');
+  m.dataset.i = i;
+  m.textContent = k.m.map(x => pretty(x) + 'm').join(' / ');
+  if (k.M.length > 1) {
+    M.style.fontSize = '16px';
+    m.style.fontSize = '12px';
+  }
+  g.append(tick, M, S, m);
+  gK.append(g);
+  return { g, tick, M, S, m };
+});
+function draw() {
+  refs.forEach((e, i) => {
+    const d = i * 30 - rot;
+    const [x, y] = pos(174, d);
+    const [sx, sy] = pos(174, d);
+    const [mx, my] = pos(104, d);
+    const [t1x, t1y] = pos(128, d);
+    const [t2x, t2y] = pos(148, d);
+    e.M.setAttribute('x', x);
+    e.M.setAttribute('y', y - 6);
+    e.S.setAttribute('x', sx);
+    e.S.setAttribute('y', sy + 12);
+    e.m.setAttribute('x', mx);
+    e.m.setAttribute('y', my);
+    e.tick.setAttribute('x1', t1x);
+    e.tick.setAttribute('y1', t1y);
+    e.tick.setAttribute('x2', t2x);
+    e.tick.setAttribute('y2', t2y);
+  });
+  const top = mod(Math.round(rot / 30), 12);
+  if (top !== cur) {
+    cur = top;
+    blip();
+    renderKeycard();
+  }
+  refs.forEach((e, i) => {
+    e.g.classList.toggle('on', i === cur);
+    e.g.classList.toggle('near', i === mod(cur + 1, 12) || i === mod(cur - 1, 12));
+  });
+}
+function animateTo(t) {
+  cancelAnimationFrame(anim);
+  const s = rot;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(t - s) < 0.01) {
+    rot = t;
+    draw();
+    return;
+  }
+  const st = performance.now();
+  const D = Math.min(700, 160 + Math.abs(t - s) * 3.2);
+  const f = n => {
+    const p = Math.min(1, (n - st) / D);
+    const e = 1 - Math.pow(1 - p, 3);
+    rot = s + (t - s) * e;
+    draw();
+    if (p < 1) anim = requestAnimationFrame(f);
+  };
+  anim = requestAnimationFrame(f);
+}
+function spinTo(i) {
+  const base = i * 30;
+  animateTo(base + 360 * Math.round((rot - base) / 360));
+}
+let drag = null;
+function ang(e) {
+  const b = wheel.getBoundingClientRect();
+  return Math.atan2(e.clientX - (b.left + b.width / 2), -(e.clientY - (b.top + b.height / 2))) * 180 / Math.PI;
+}
+wheel.addEventListener('pointerdown', e => {
+  cancelAnimationFrame(anim);
+  ac();
+  drag = { last: ang(e), moved: 0, target: e.target.closest('[data-i]') };
+  wheel.setPointerCapture(e.pointerId);
+  wheel.classList.add('dragging');
+});
+wheel.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const a = ang(e);
+  let d = a - drag.last;
+  if (d > 180) d -= 360;
+  if (d < -180) d += 360;
+  rot -= d;
+  drag.moved += Math.abs(d);
+  drag.last = a;
+  draw();
+});
+function endDrag() {
+  if (!drag) return;
+  const d = drag;
+  drag = null;
+  wheel.classList.remove('dragging');
+  if (d.moved < 3 && d.target) {
+    spinTo(+d.target.dataset.i);
+  } else {
+    animateTo(Math.round(rot / 30) * 30);
+  }
+}
+wheel.addEventListener('pointerup', endDrag);
+wheel.addEventListener('pointercancel', endDrag);
+wheel.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    e.preventDefault();
+    spinTo(Math.round(rot / 30) + 1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    spinTo(Math.round(rot / 30) - 1);
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    playKeyScale();
+  }
+});
+document.getElementById('cw-up').onclick = () => {
+  ac();
+  spinTo(Math.round(rot / 30) + 1);
+};
+document.getElementById('cw-down').onclick = () => {
+  ac();
+  spinTo(Math.round(rot / 30) - 1);
+};
+let kc = {};
+function renderKeycard() {
+  const k = CIRCLE[cur];
+  const j = Math.min(pref[cur], k.M.length - 1);
+  const t = P(k.M[j]);
+  const sig = k.s[j];
+  const mn = P(k.m[j]);
+  const sc = buildScale(t, SCALES.major.steps);
+  const ch = diatonic(sc);
+  const relSc = buildScale(mn, SCALES.natural.steps);
+  kc = { sc, ch, relSc };
+  wheel.setAttribute('aria-valuenow', cur);
+  wheel.setAttribute('aria-valuetext', `${N(t)} major, ${sigText(sig)}`);
+  const inWin = [0, 1, 2, 3, 4, 5];
+  document.getElementById('keycard').innerHTML = `
+    <div>
+      <div class="eyebrow">Key at the top</div>
+      <h2>${N(t)} major</h2>
+      <p class="muted" style="margin:4px 0 0">Relative minor: <b style="color:var(--minor)">${N(mn)} minor</b> · shares the same key signature</p>
+    </div>
+    <div class="row" style="align-items:center;gap:16px">
+      ${staff(sig)}
+      <div class="small"><b>${sigText(sig)}</b></div>
+    </div>
+    ${k.M.length > 1 ? `<div><button class="btn" id="kc-enh" type="button">Show as ${pretty(k.M[1 - j])} major (${sigText(k.s[1 - j]).split(':')[0]})</button></div>` : ''}
+    <div class="stack" style="gap:8px">
+      <h3>Major scale</h3>
+      ${chipList(sc.map(x => N(x.n)), i => i === 0 || i === 7 ? 'tonic' : '')}
+    </div>
+    <div class="stack" style="gap:8px">
+      <h3>Chords in ${N(t)} major</h3>
+      <div class="chordrow">
+        ${ch.map((c, i) =>
+          `<button class="chordbtn${inWin.includes(i) ? ' in' : ''}" type="button" data-c="${i}" title="${c.notes.join(' ')}">
+            <span class="rn2">${c.rn}</span><b>${c.name}</b>
+          </button>`
+        ).join('')}
+      </div>
+      <p class="small muted" style="margin:0">Shaded chords sit in the window on the wheel. vii° is the odd one out: a diminished triad on the 7th degree.</p>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="kc-scale" type="button">▶ Scale</button>
+      <button class="btn" id="kc-cad" type="button">I – IV – V – I</button>
+      <button class="btn" id="kc-rel" type="button">${N(mn)} minor scale</button>
+    </div>`;
+  const enh = document.getElementById('kc-enh');
+  if (enh) {
+    enh.onclick = () => {
+      pref[cur] = 1 - j;
+      renderKeycard();
+    };
+  }
+  document.getElementById('kc-scale').onclick = playKeyScale;
+  document.getElementById('kc-cad').onclick = () => {
+    progression([
+      ch[0].m,
+      ch[3].m.map(x => x > ch[0].m[2] + 2 ? x - 12 : x),
+      ch[4].m.map(x => x > ch[0].m[2] + 4 ? x - 12 : x),
+      ch[0].m
+    ], 0.75);
+  };
+  document.getElementById('kc-rel').onclick = () => seq(relSc.map(x => x.m), 0.28);
+  document.querySelectorAll('#keycard .chordbtn').forEach(b => {
+    b.onclick = () => chord(ch[+b.dataset.c].m, 1.3);
+  });
+}
+function playKeyScale() {
+  seq(kc.sc.map(x => x.m), 0.28);
+}
+
+/* ---------- intervals page ---------- */
+const IV1 = [
+  ['2nd', 1, [0, 1, 2, 3]],
+  ['3rd', 2, [2, 3, 4, 5]],
+  ['6th', 5, [7, 8, 9, 10]],
+  ['7th', 6, [9, 10, 11, 12]]
+];
+const IV2 = [
+  ['4th', 3, [4, 5, 6]],
+  ['5th', 4, [6, 7, 8]],
+  ['8th', 7, [11, 12, 13]]
+];
+const QN = { d: 'diminished', m: 'minor', M: 'major', A: 'augmented', P: 'perfect' };
+const ORD = {
+  '2nd': 'second', '3rd': 'third', '4th': 'fourth', '5th': 'fifth',
+  '6th': 'sixth', '7th': 'seventh', '8th': 'octave'
+};
+let ivSel = { q: 'M', num: '3rd', steps: 2, semis: 4 };
+let ivRoot = 'C';
+function ivTable(id, rows, quals, cap) {
+  let h = `<caption>${cap}</caption><tr><th></th>`;
+  h += quals.map(q => `<th title="${QN[q]}">${q}</th>`).join('') + '</tr>';
+  rows.forEach(([n, st, vals]) => {
+    h += `<tr><th scope="row">${n.replace(/(\d)(\w+)/, '$1<sup>$2</sup>')}</th>`;
+    h += vals.map((v, i) =>
+      `<td><button class="cell" type="button" data-q="${quals[i]}" data-n="${n}" data-st="${st}" data-se="${v}" aria-label="${QN[quals[i]]} ${ORD[n]}, ${v} half steps">${v}</button></td>`
+    ).join('') + '</tr>';
+  });
+  document.getElementById(id).innerHTML = h;
+}
+ivTable('tbl-iv1', IV1, ['d', 'm', 'M', 'A'], '2nds, 3rds, 6ths, 7ths');
+ivTable('tbl-iv2', IV2, ['d', 'P', 'A'], '4ths, 5ths, octaves');
+const ivRootSel = document.getElementById('iv-root');
+ivRootSel.innerHTML = ROOTS.map(r => `<option value="${r}">${pretty(r)}</option>`).join('');
+ivRootSel.onchange = () => {
+  ivRoot = ivRootSel.value;
+  renderIv();
+};
+function renderIv() {
+  const r = P(ivRoot);
+  const t = up(r, ivSel.steps, ivSel.semis);
+  const m1 = rootMidi(r);
+  const m2 = m1 + ivSel.semis;
+  const hits = new Map([[m1, N(r)]]);
+  if (m2 !== m1) hits.set(m2, N(t));
+  const alt = new Set([m2]);
+  const name = (ivSel.num === '8th' && ivSel.q === 'P')
+    ? 'perfect octave'
+    : `${QN[ivSel.q]} ${ORD[ivSel.num]}`;
+  let letterCount = '';
+  {
+    const L = [];
+    for (let i = 0; i <= ivSel.steps; i++) L.push(LET[(LET.indexOf(r.L) + i) % 7]);
+    letterCount = L.join(' ');
+  }
+  document.getElementById('iv-detail').innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div class="eyebrow">${ivSel.q}${ivSel.num[0]} · ${ivSel.semis} half step${ivSel.semis === 1 ? '' : 's'}</div>
+        <h2>${N(r)} up to ${N(t)}</h2>
+        <p class="muted" style="margin:4px 0 0">A ${name}. Count the letters: ${letterCount} = ${ivSel.steps + 1} letter names.</p>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="iv-mel" type="button">▶ Melodic</button>
+        <button class="btn" id="iv-har" type="button">Harmonic</button>
+      </div>
+    </div>
+    ${piano(hits, alt)}`;
+  document.getElementById('iv-mel').onclick = () => seq([m1, m2], 0.55);
+  document.getElementById('iv-har').onclick = () => chord([m1, m2], 1.4);
+  document.querySelectorAll('#tbl-iv1 .cell, #tbl-iv2 .cell').forEach(c => {
+    c.classList.toggle('sel', c.dataset.q === ivSel.q && c.dataset.n === ivSel.num);
+  });
+}
+document.querySelectorAll('#tbl-iv1, #tbl-iv2').forEach(tb => {
+  tb.addEventListener('click', e => {
+    const c = e.target.closest('.cell');
+    if (!c) return;
+    ivSel = {
+      q: c.dataset.q,
+      num: c.dataset.n,
+      steps: +c.dataset.st,
+      semis: +c.dataset.se
+    };
+    renderIv();
+    const m1 = rootMidi(P(ivRoot));
+    seq([m1, m1 + ivSel.semis], 0.5);
+  });
+});
+
+/* quiz */
+const QZ = [
+  ['m2', 1], ['M2', 2], ['m3', 3], ['M3', 4],
+  ['P4', 5], ['TT', 6], ['P5', 7], ['m6', 8],
+  ['M6', 9], ['m7', 10], ['M7', 11], ['P8', 12]
+];
+let qz = { cur: null, ok: 0, n: 0, done: true };
+document.getElementById('qz-opts').innerHTML = QZ.map(([l, s]) =>
+  `<button class="btn" type="button" data-s="${s}" title="${s} half steps">${l}</button>`
+).join('');
+function qzPlay() {
+  if (!qz.cur) return;
+  const [r, s] = qz.cur;
+  const t = seq([r, r + s], 0.6);
+  if (t != null) chord([r, r + s], 1.3, t + 0.15);
+}
+document.getElementById('qz-new').onclick = () => {
+  qz.cur = [55 + Math.floor(Math.random() * 13), QZ[Math.floor(Math.random() * QZ.length)][1]];
+  qz.done = false;
+  document.querySelectorAll('#qz-opts .btn').forEach(b => b.classList.remove('right', 'wrong'));
+  document.getElementById('qz-fb').textContent = 'Listen, then pick an answer.';
+  qzPlay();
+};
+document.getElementById('qz-again').onclick = qzPlay;
+document.getElementById('qz-opts').addEventListener('click', e => {
+  const b = e.target.closest('.btn');
+  if (!b) return;
+  const fb = document.getElementById('qz-fb');
+  if (!qz.cur) {
+    fb.textContent = 'Press New interval first.';
+    return;
+  }
+  const s = +b.dataset.s;
+  const ans = qz.cur[1];
+  if (s === ans) {
+    b.classList.add('right');
+    if (!qz.done) {
+      qz.ok++;
+      qz.n++;
+    }
+    qz.done = true;
+    fb.textContent = `Correct: ${QZ.find(x => x[1] === ans)[0]}, ${ans} half steps.`;
+  } else {
+    b.classList.add('wrong');
+    if (!qz.done) {
+      qz.n++;
+      qz.done = true;
+    }
+    fb.textContent = `Not quite. You picked ${s} half steps. Try again or hear it again.`;
+  }
+  document.getElementById('qz-score').textContent = `${qz.ok} / ${qz.n}`;
+});
+
+/* ---------- chords page ---------- */
+const TRI = [
+  { k: 'Major', sym: '', iv: [[2, 4, 'M3'], [4, 7, 'P5']] },
+  { k: 'minor', sym: 'm', iv: [[2, 3, 'm3'], [4, 7, 'P5']] },
+  { k: 'dim', sym: '°', iv: [[2, 3, 'm3'], [4, 6, 'd5']] },
+  { k: 'Aug', sym: '+', iv: [[2, 4, 'M3'], [4, 8, 'A5']] }
+];
+const SEV = [
+  { k: 'RM<sup>7</sup>', name: 'major seventh', sym: 'maj7', iv: [[2, 4, 'M3'], [4, 7, 'P5'], [6, 11, 'M7']] },
+  { k: 'R<sup>7</sup>', name: 'dominant seventh', sym: '7', iv: [[2, 4, 'M3'], [4, 7, 'P5'], [6, 10, 'm7']] },
+  { k: 'Rm<sup>7</sup>', name: 'minor seventh', sym: 'm7', iv: [[2, 3, 'm3'], [4, 7, 'P5'], [6, 10, 'm7']] },
+  { k: 'R<sup>ø7</sup>', name: 'half-diminished seventh', sym: 'ø7', iv: [[2, 3, 'm3'], [4, 6, 'd5'], [6, 10, 'm7']] },
+  { k: 'R<sup>°7</sup>', name: 'fully diminished seventh', sym: '°7', iv: [[2, 3, 'm3'], [4, 6, 'd5'], [6, 9, 'd7']] }
+];
+TRI.forEach(t => {
+  t.name = {
+    Major: 'major triad',
+    minor: 'minor triad',
+    dim: 'diminished triad',
+    Aug: 'augmented triad'
+  }[t.k];
+});
+let chRoot = 'C';
+let chSel = { set: 't', i: 0 };
+const chRootSel = document.getElementById('ch-root');
+chRootSel.innerHTML = ROOTS.map(r => `<option value="${r}">${pretty(r)}</option>`).join('');
+chRootSel.onchange = () => {
+  chRoot = chRootSel.value;
+  renderChords();
+};
+function spellChord(c) {
+  const r = P(chRoot);
+  return [N(r)].concat(c.iv.map(([st, se]) => N(up(r, st, se))));
+}
+function renderChords() {
+  const r = P(chRoot);
+  const tri = document.getElementById('tbl-triads');
+  tri.innerHTML = `
+    <caption>Triads (3-note chords, or 1-3-5 chords)</caption>
+    <tr><th scope="row">Triad name</th>${TRI.map((c, i) => `<th><button class="cell" type="button" data-set="t" data-i="${i}">${c.k}</button></th>`).join('')}</tr>
+    <tr><th scope="row">Fifth</th>${TRI.map(c => `<td>${c.iv[1][2]}</td>`).join('')}</tr>
+    <tr><th scope="row">Third</th>${TRI.map(c => `<td>${c.iv[0][2]}</td>`).join('')}</tr>
+    <tr><th scope="row">Root</th>${TRI.map(() => '<td>R</td>').join('')}</tr>
+    <tr><th scope="row">Intervals</th>${TRI.map(c => `<td class="mono">${c.iv.map(x => x[1]).join(', ')}</td>`).join('')}</tr>
+    <tr class="spell"><th scope="row">On ${N(r)}</th>${TRI.map(c => `<td>${spellChord(c).join(' ')}</td>`).join('')}</tr>`;
+  const sev = document.getElementById('tbl-sevenths');
+  sev.innerHTML = `
+    <caption>Seventh chords (4-note chords, or 1-3-5-7 chords)</caption>
+    <tr><th scope="row">Name</th>${SEV.map((c, i) => `<th><button class="cell" type="button" data-set="s" data-i="${i}">${c.k}</button></th>`).join('')}</tr>
+    <tr><th scope="row">Seventh</th>${SEV.map(c => `<td>${c.iv[2][2]}</td>`).join('')}</tr>
+    <tr><th scope="row">Fifth</th>${SEV.map(c => `<td>${c.iv[1][2]}</td>`).join('')}</tr>
+    <tr><th scope="row">Third</th>${SEV.map(c => `<td>${c.iv[0][2]}</td>`).join('')}</tr>
+    <tr><th scope="row">Root</th>${SEV.map(() => '<td>R</td>').join('')}</tr>
+    <tr><th scope="row">Intervals</th>${SEV.map(c => `<td class="mono">${c.iv.map(x => x[1]).join(', ')}</td>`).join('')}</tr>
+    <tr class="spell"><th scope="row">On ${N(r)}</th>${SEV.map(c => `<td>${spellChord(c).join(' ')}</td>`).join('')}</tr>`;
+  const c = (chSel.set === 't' ? TRI : SEV)[chSel.i];
+  const names = spellChord(c);
+  const m0 = rootMidi(r);
+  const ms = [m0].concat(c.iv.map(x => m0 + x[1]));
+  const hits = new Map();
+  ms.forEach((m, i) => hits.set(m, names[i]));
+  document.getElementById('ch-detail').innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div class="eyebrow">${c.name}</div>
+        <h2>${N(r)}${c.sym}</h2>
+        <p class="muted" style="margin:4px 0 0">
+          ${['Root', 'Third', 'Fifth', 'Seventh'].slice(0, names.length).map((l, i) => `${l} <b class="mono">${names[i]}</b>`).join(' · ')}
+          — half steps above root: ${c.iv.map(x => x[1]).join(', ')}
+        </p>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="ch-play" type="button">▶ Block chord</button>
+        <button class="btn" id="ch-arp" type="button">Arpeggio</button>
+      </div>
+    </div>
+    ${piano(hits)}`;
+  document.getElementById('ch-play').onclick = () => chord(ms, 1.6);
+  document.getElementById('ch-arp').onclick = () => {
+    const t = seq(ms, 0.3);
+    if (t != null) chord(ms, 1.4, t);
+  };
+  document.querySelectorAll('#tbl-triads .cell, #tbl-sevenths .cell').forEach(b => {
+    b.classList.toggle('sel', b.dataset.set === chSel.set && +b.dataset.i === chSel.i);
+  });
+}
+document.querySelectorAll('#tbl-triads, #tbl-sevenths').forEach(tb => {
+  tb.addEventListener('click', e => {
+    const b = e.target.closest('.cell');
+    if (!b) return;
+    chSel = { set: b.dataset.set, i: +b.dataset.i };
+    renderChords();
+    const r = P(chRoot);
+    const c = (chSel.set === 't' ? TRI : SEV)[chSel.i];
+    const m0 = rootMidi(r);
+    chord([m0].concat(c.iv.map(x => m0 + x[1])), 1.5);
+  });
+});
+
+/* ---------- init ---------- */
+renderScale();
+renderKey();
+renderIv();
+renderChords();
+cur = -1;
+draw();
+route();
+</script>
+</body>
+</html>
