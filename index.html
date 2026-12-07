@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>A System of Tonal Convergence — Interactive Book (v3)</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A System of Tonal Convergence — Ted Dunbar (Interactive Edition)</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-alt: #273549;
-    --border: #334155;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #f59e0b;
-    --accent-soft: rgba(245, 158, 11, 0.15);
-    --blue: #38bdf8;
-    --green: #34d399;
-    --rose: #fb7185;
-    --purple: #a78bfa;
+    --bg: #0f131a;
+    --surface: #171d27;
+    --surface-2: #1f2735;
+    --border: #2c3648;
+    --text: #e8edf5;
+    --muted: #98a4b8;
+    --accent: #4da3ff;
+    --accent-soft: rgba(77, 163, 255, 0.16);
+    --gold: #f5b942;
+    --gold-soft: rgba(245, 185, 66, 0.18);
+    --green: #38c982;
+    --radius: 12px;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -31,973 +31,1111 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(8px);
+    background: rgba(15, 19, 26, 0.94);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    padding: 0.75rem 1rem;
-  }
-  .header-top {
-    max-width: 1100px;
-    margin: 0 auto;
+    padding: 12px 20px;
     display: flex;
     flex-wrap: wrap;
+    gap: 12px;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
   }
-  .title-block h1 {
+  .brand h1 {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     font-weight: 700;
-    color: var(--accent);
+    letter-spacing: 0.01em;
   }
-  .title-block p {
-    margin: 0;
-    font-size: 0.78rem;
+  .brand span {
+    font-size: 0.8rem;
     color: var(--muted);
   }
   .controls-bar {
     display: flex;
     flex-wrap: wrap;
+    gap: 10px;
     align-items: center;
-    gap: 0.5rem;
   }
-  .btn {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
-    padding: 0.45rem 0.75rem;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
+  .control-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    transition: all 0.15s ease;
-  }
-  .btn:hover { border-color: var(--accent); }
-  .btn:active { transform: scale(0.97); }
-  .btn-primary {
-    background: var(--accent);
-    color: #0f172a;
-    border-color: var(--accent);
-  }
-  .btn-primary:hover { background: #fbbf24; }
-  .btn-active {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--text);
   }
   select, input[type="range"] {
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 0.45rem;
-    padding: 0.35rem 0.5rem;
-    font-size: 0.82rem;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.85rem;
   }
-  .nav-tabs {
-    max-width: 1100px;
-    margin: 0.65rem auto 0;
-    display: flex;
-    gap: 0.4rem;
-    overflow-x: auto;
-    padding-bottom: 0.25rem;
-  }
-  .tab-btn {
-    white-space: nowrap;
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid transparent;
-    border-radius: 0.45rem;
-    padding: 0.4rem 0.75rem;
-    font-size: 0.82rem;
+  button {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .tab-btn.active {
-    background: var(--surface);
+  button:hover { border-color: var(--accent); background: #263142; }
+  button.primary {
+    background: var(--accent);
+    color: #08111e;
+    border-color: var(--accent);
+  }
+  button.primary:hover { filter: brightness(1.08); }
+  button.gold-btn {
+    background: var(--gold);
+    color: #1c1302;
+    border-color: var(--gold);
+  }
+  button.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
     color: var(--accent);
-    border-color: var(--border);
+  }
+  .layout {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    height: fit-content;
+    position: sticky;
+    top: 76px;
+  }
+  @media (max-width: 860px) {
+    nav.toc { position: static; }
+  }
+  nav.toc h2 {
+    margin: 0 0 10px 0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .nav-btn {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 6px;
+    padding: 9px 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+  }
+  .nav-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--text);
   }
   main {
-    max-width: 1100px;
-    margin: 1.25rem auto 3rem;
-    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
   .chapter { display: none; }
-  .chapter.active { display: block; animation: fadeIn 0.2s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .chapter.active { display: block; }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    padding: 1.15rem;
-    margin-bottom: 1rem;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
   }
-  h2 { margin-top: 0; font-size: 1.3rem; color: var(--text); }
-  h3 { margin-top: 0; font-size: 1.05rem; color: var(--accent); }
+  .card h2 {
+    margin-top: 0;
+    font-size: 1.35rem;
+    color: #fff;
+  }
+  .card h3 {
+    margin-top: 0;
+    font-size: 1.05rem;
+    color: var(--accent);
+  }
   .badge {
     display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 0.15rem 0.5rem;
+    padding: 3px 8px;
     border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
     background: var(--accent-soft);
     color: var(--accent);
-    border: 1px solid rgba(245, 158, 11, 0.35);
+    margin-right: 6px;
+  }
+  .badge.gold {
+    background: var(--gold-soft);
+    color: var(--gold);
   }
   .grid-2 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
   }
-  .scale-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-    gap: 0.75rem;
+  @media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
   }
-  .scale-card {
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: 0.65rem;
-    padding: 0.85rem;
-    cursor: pointer;
-    transition: border-color 0.15s, transform 0.1s;
-  }
-  .scale-card:hover { border-color: var(--accent); }
-  .scale-card.selected {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
-  }
-  .scale-num {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .scale-name {
-    font-weight: 700;
-    font-size: 0.95rem;
-    margin: 0.15rem 0;
-  }
-  .scale-notes {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.8rem;
-    color: var(--blue);
-    margin: 0.25rem 0;
-  }
-  .scale-family {
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-
-  /* Piano Keyboard */
-  .piano-wrap {
-    overflow-x: auto;
-    padding: 0.5rem 0;
-  }
-  .piano {
-    position: relative;
-    height: 130px;
-    min-width: 560px;
-    display: flex;
-    user-select: none;
-  }
-  .white-key {
-    flex: 1;
-    background: #f8fafc;
-    border: 1px solid #94a3b8;
-    border-radius: 0 0 6px 6px;
-    position: relative;
-    cursor: pointer;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 6px;
-    color: #334155;
-    font-size: 0.7rem;
-    font-weight: 700;
-  }
-  .white-key.active { background: #fde68a; }
-  .white-key.playing { background: #f59e0b !important; color: #0f172a; }
-  .black-key {
-    position: absolute;
-    width: 4.2%;
-    height: 78px;
-    background: #0f172a;
-    border: 1px solid #475569;
-    border-radius: 0 0 5px 5px;
-    z-index: 2;
-    cursor: pointer;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 5px;
-    color: #cbd5e1;
-    font-size: 0.62rem;
-    font-weight: 700;
-  }
-  .black-key.active { background: #b45309; color: #fff; }
-  .black-key.playing { background: #f59e0b !important; color: #0f172a; }
-
-  /* Guitar Fretboard */
-  .fretboard-wrap {
-    overflow-x: auto;
-    margin-top: 0.75rem;
-  }
-  .fretboard {
-    min-width: 650px;
-    background: #292018;
-    border: 2px solid #574332;
-    border-radius: 0.5rem;
-    padding: 0.6rem 0.5rem;
-  }
-  .fb-row {
-    display: grid;
-    grid-template-columns: 38px repeat(13, 1fr);
-    align-items: center;
-    height: 28px;
-    border-bottom: 1px solid rgba(255,255,255,0.18);
-  }
-  .fb-row:last-child { border-bottom: none; }
-  .fb-string-name {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #d6c5b3;
-    text-align: center;
-  }
-  .fb-cell {
-    height: 100%;
-    border-right: 2px solid #786452;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .fb-cell.nut { border-right: 4px solid #e2e8f0; }
-  .fb-dot {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    font-size: 0.68rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.1s;
-  }
-  .fb-dot:hover { transform: scale(1.15); }
-  .fb-dot.scale-note { background: var(--blue); color: #0f172a; }
-  .fb-dot.root-note { background: var(--accent); color: #0f172a; }
-  .fb-dot.playing { background: var(--green) !important; color: #0f172a; transform: scale(1.2); }
-  .fb-fret-nums {
-    display: grid;
-    grid-template-columns: 38px repeat(13, 1fr);
-    margin-top: 4px;
-    text-align: center;
-    font-size: 0.7rem;
-    color: var(--muted);
-  }
-
-  /* Circle SVG */
-  .circle-container {
+  .circle-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    padding: 14px;
+    border: 1px solid var(--border);
   }
-  svg#gravity-svg {
+  svg#gravitySvg {
     width: 100%;
-    max-width: 480px;
+    max-width: 440px;
     height: auto;
   }
-  .orbit-node { cursor: pointer; transition: opacity 0.15s; }
-  .orbit-node:hover circle { stroke: #fff; stroke-width: 2.5; }
-
-  .ios-banner {
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    border-radius: 0.5rem;
-    padding: 0.55rem 0.85rem;
-    font-size: 0.8rem;
-    color: #e0f2fe;
-    margin-bottom: 1rem;
+  .scale-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .scale-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .scale-item:hover { border-color: var(--accent); }
+  .scale-item.selected {
+    border-color: var(--gold);
+    background: rgba(245, 185, 66, 0.1);
+  }
+  .scale-item .num {
+    font-weight: 800;
+    color: var(--gold);
+    font-size: 0.85rem;
+  }
+  .scale-item .title {
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin: 2px 0;
+  }
+  .scale-item .fam {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .piano {
     display: flex;
-    flex-wrap: wrap;
+    position: relative;
+    height: 124px;
+    user-select: none;
+    margin: 12px 0;
+    background: #0b0e14;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .key-white {
+    flex: 1;
+    min-width: 28px;
+    background: #eef2f7;
+    color: #111;
+    border: 1px solid #9aa5b4;
+    border-radius: 0 0 5px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+    padding-bottom: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .key-white.in-scale { background: #8ec5ff; }
+  .key-white.is-tonic { background: #f5b942; }
+  .key-white.playing { background: #38c982 !important; transform: translateY(2px); }
+  .key-black {
+    width: 20px;
+    height: 72px;
+    background: #1a202c;
+    color: #e2e8f0;
+    border: 1px solid #000;
+    border-radius: 0 0 4px 4px;
+    margin-left: -10px;
+    margin-right: -10px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 5px;
+    font-size: 0.62rem;
+    cursor: pointer;
+  }
+  .key-black.in-scale { background: #2b6cb0; color: #fff; }
+  .key-black.is-tonic { background: #d69e2e; color: #111; }
+  .key-black.playing { background: #38c982 !important; color: #08111e; }
+
+  .fretboard-wrap {
+    overflow-x: auto;
+    background: #141922;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  table.fretboard {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 640px;
+  }
+  table.fretboard th {
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding-bottom: 6px;
+    text-align: center;
+  }
+  table.fretboard td {
+    border-right: 2px solid #4a5568;
+    border-bottom: 1px solid #718096;
+    height: 28px;
+    text-align: center;
+    position: relative;
+    padding: 2px;
+  }
+  table.fretboard td.nut {
+    border-right: 4px solid #cbd5e0;
+    width: 38px;
+  }
+  .fret-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 22px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: #232b3a;
+    color: var(--muted);
+  }
+  .fret-dot.in-scale {
+    background: var(--accent);
+    color: #08111e;
+  }
+  .fret-dot.is-tonic {
+    background: var(--gold);
+    color: #1a1200;
+  }
+  .fret-dot.playing {
+    background: var(--green) !important;
+    color: #06140d;
+    transform: scale(1.12);
+  }
+  .turnaround-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+  @media (max-width: 680px) {
+    .turnaround-bars { grid-template-columns: 1fr 1fr; }
+  }
+  .bar-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .bar-box.active-bar {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px var(--gold-soft);
+  }
+  .bar-box .chord-label {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .bar-box .func-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  table.ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  table.ref-table th, table.ref-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.ref-table th {
+    background: var(--surface-2);
+    color: var(--accent);
+  }
+  @media print {
+    header, nav.toc, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    .layout { display: block; padding: 0; }
+    .chapter { display: none !important; }
+    #chap5 { display: block !important; }
+    .card { border: none; padding: 0; background: #fff; color: #000; }
+    table.ref-table th, table.ref-table td { border: 1px solid #333; color: #000; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-top">
-    <div class="title-block">
-      <h1>A System of Tonal Convergence</h1>
-      <p>Ted Dunbar (1975) • Interactive Digital Study Edition (v3)</p>
+  <div class="brand">
+    <h1>A System of Tonal Convergence</h1>
+    <span>Ted Dunbar — Interactive Study Manual &amp; Scale Lab</span>
+  </div>
+  <div class="controls-bar">
+    <button id="unlockAudioBtn" class="gold-btn" onclick="unlockAudio()">Enable Sound</button>
+    <div class="control-pill">
+      <label for="keySelect"><strong>Target Tonic:</strong></label>
+      <select id="keySelect" onchange="updateKey()">
+        <option value="5" selected>F Major (Original Key)</option>
+        <option value="0">C Major</option>
+        <option value="7">G Major</option>
+        <option value="2">D Major</option>
+        <option value="9">A Major</option>
+        <option value="4">E Major</option>
+        <option value="10">Bb Major</option>
+        <option value="3">Eb Major</option>
+        <option value="8">Ab Major</option>
+        <option value="1">Db Major</option>
+      </select>
     </div>
-    <div class="controls-bar">
-      <button id="unlock-audio-btn" class="btn btn-primary" onclick="unlockAudio(true)">🔊 Enable Sound</button>
-      <label style="font-size:0.78rem;color:var(--muted);">Target Key:
-        <select id="key-select" onchange="changeKey()">
-          <option value="5" selected>F Major (Original)</option>
-          <option value="0">C Major</option>
-          <option value="7">G Major</option>
-          <option value="2">D Major</option>
-          <option value="9">A Major</option>
-          <option value="4">E Major</option>
-          <option value="10">Bb Major</option>
-          <option value="3">Eb Major</option>
-          <option value="8">Ab Major</option>
-          <option value="1">Db Major</option>
-        </select>
-      </label>
-      <label style="font-size:0.78rem;color:var(--muted);">Tempo:
-        <input id="tempo-slider" type="range" min="60" max="180" value="112" style="width:80px;vertical-align:middle;" oninput="updateTempoLabel()">
-        <span id="tempo-val" style="color:var(--text);font-weight:700;">112</span> BPM
-      </label>
-      <button id="octave-toggle" class="btn btn-active" onclick="toggleHighOctave()">+1 Oct Clarity: ON</button>
+    <div class="control-pill">
+      <label for="tempoSlider"><strong>Tempo:</strong> <span id="tempoVal">116</span> BPM</label>
+      <input id="tempoSlider" type="range" min="60" max="180" value="116" oninput="document.getElementById('tempoVal').textContent=this.value" />
     </div>
   </div>
-  <nav class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab(0)">1. Tonal Gravity</button>
-    <button class="tab-btn" onclick="switchTab(1)">2. Circle of Gravities</button>
-    <button class="tab-btn" onclick="switchTab(2)">3. All 24 Convergent Scales</button>
-    <button class="tab-btn" onclick="switchTab(3)">4. ii–V–I Turnaround Lab</button>
-    <button class="tab-btn" onclick="switchTab(4)">5. Cadenzas & Voicings</button>
-  </nav>
 </header>
 
-<main>
-  <div class="ios-banner">
-    <span><strong>iPhone / iPad Audio Tip:</strong> Ensure your side Ring/Silent switch is <strong>ON</strong> (not silent). Tap <strong>Enable Sound</strong> once to unlock Web Audio.</span>
-    <span id="audio-status" class="badge">Audio: Waiting for tap</span>
-  </div>
+<div class="layout">
+  <nav class="toc">
+    <h2>Book Chapters</h2>
+    <button class="nav-btn active" onclick="showChapter('chap1', this)">1. Law of Tonal Gravity</button>
+    <button class="nav-btn" onclick="showChapter('chap2', this)">2. Circle of Gravities</button>
+    <button class="nav-btn" onclick="showChapter('chap3', this)">3. The 24 Convergent Scales</button>
+    <button class="nav-btn" onclick="showChapter('chap4', this)">4. Turnarounds &amp; Cadenzas</button>
+    <button class="nav-btn" onclick="showChapter('chap5', this)">5. Printable Reference Chart</button>
+  </nav>
 
-  <!-- CHAPTER 1 -->
-  <section id="chap-0" class="chapter active">
-    <div class="card">
-      <span class="badge">Chapter 1 • Theoretical Foundation</span>
-      <h2 style="margin-top:0.4rem;">The Law of Tonal Gravity & Kinetic Resolution</h2>
-      <p>Written by guitarist and Rutgers University professor <strong>Ted Dunbar (1937–1998)</strong>, <em>A System of Tonal Convergence for Improvisors, Composers, and Arrangers</em> bridges George Russell’s <em>Lydian Chromatic Concept</em> with practical post-bop improvisation.</p>
-      <p>Dunbar compares harmony to physical gravity: once a key center is established, it exerts an inescapable magnetic pull on every outside note or altered chord. Rather than thinking strictly "chord-by-chord," an improviser can launch into remote harmonic territory and <strong>converge</strong> back onto the tonic from 24 distinct scalar angles.</p>
-      <div class="grid-2" style="margin-top:1rem;">
-        <div class="card" style="background:var(--surface-alt);margin:0;">
-          <h3>1. The Airport Metaphor</h3>
-          <p style="font-size:0.9rem;margin-bottom:0;">Dunbar likens a target tonic chord (such as <strong>F Major</strong>) to a central airport. Airplanes (the 24 convergent scales) depart from distant cities—altered dominants, diminished symmetries, whole-tone clusters, and synthetic modes—yet all share a flight path engineered to land cleanly on the same runway.</p>
-        </div>
-        <div class="card" style="background:var(--surface-alt);margin:0;">
-          <h3>2. Proportional Tension vs. Release</h3>
-          <p style="font-size:0.9rem;margin-bottom:0;">Dissonance requires rhythmic and structural balance. Dunbar emphasizes that <strong>the longer you sustain outside tension</strong> across a bar or turnaround, <strong>the stronger and clearer your melodic resolution</strong> must be when arriving home.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Interactive Demo: Hear Tonal Gravity in Action</h3>
-      <p style="font-size:0.9rem;">Compare a plain diatonic dominant resolution against Dunbar’s <strong>Scale #1 (Suspended b9 Pentatonic)</strong> resolving into <span class="target-key-label">F Major</span>:</p>
-      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-        <button class="btn" onclick="playProgression('diatonic')">▶ Play Standard V7 → Imaj7</button>
-        <button class="btn btn-primary" onclick="playProgression('dunbar1')">▶ Play Dunbar Scale #1 → Imaj7</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 2 -->
-  <section id="chap-1" class="chapter">
-    <div class="card">
-      <span class="badge">Chapter 2 • Master Diagram</span>
-      <h2 style="margin-top:0.4rem;">The Circle of Gravities (<span class="target-key-label">F Major</span> Core)</h2>
-      <p style="font-size:0.9rem;">Click any of the <strong>24 orbiting scale nodes</strong> around the central tonic to audition its tension-to-release pull and inspect its parent harmonic family.</p>
-      <div class="grid-2" style="align-items:center;">
-        <div class="circle-container">
-          <svg id="gravity-svg" viewBox="0 0 460 460"></svg>
-        </div>
-        <div class="card" style="background:var(--surface-alt);margin:0;">
-          <div id="circle-detail-badge" class="badge">Scale #1 • Major/Suspended Subset</div>
-          <h3 id="circle-detail-title" style="margin-top:0.5rem;">#1: Suspended b9 Pentatonic</h3>
-          <p id="circle-detail-notes" class="scale-notes" style="font-size:0.95rem;">Bb – C – Db – F – G</p>
-          <p id="circle-detail-desc" style="font-size:0.88rem;color:var(--muted);">Built over C7(b9). Omits the major third (E) while highlighting the b9 (Db) and tonic (F) for an open, hovering pull home.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;">
-            <button class="btn btn-primary" onclick="playSelectedScale(true)">▶ Play Scale + Resolution</button>
-            <button class="btn" onclick="playSelectedScale(false)">▶ Scale Only</button>
+  <main>
+    <!-- CHAPTER 1 -->
+    <section id="chap1" class="chapter active">
+      <div class="card">
+        <span class="badge">Historical Context</span>
+        <span class="badge gold">c. 1975–1977</span>
+        <h2>1. Overview &amp; The Law of Tonal Gravity</h2>
+        <p>
+          Written by jazz guitarist and Rutgers University professor <strong>Ted Dunbar (1937–1998)</strong>,
+          <em>A System of Tonal Convergence for Improvisors, Composers, and Arrangers</em> bridges George Russell’s
+          Lydian Chromatic Concept with kinetic bebop and post-bop voice leading.
+        </p>
+        <div class="grid-2">
+          <div class="card" style="margin:0; background:var(--surface-2);">
+            <h3>Tonal Gravity &amp; Convergence</h3>
+            <p>
+              The moment a song establishes a home key center, it generates a <strong>Tonal Gravity Law</strong>.
+              Dunbar compares outside tension scales to airplanes flying in from distant cities to land on one
+              runway: no matter how chromatic a scale sounds over the dominant chord (<strong id="domName1">C7alt</strong>),
+              its voice-leading vectors pull straight back to the tonic (<strong id="tonicName1">F Major</strong>).
+            </p>
+          </div>
+          <div class="card" style="margin:0; background:var(--surface-2);">
+            <h3>Proportional Balance</h3>
+            <p>
+              Outside playing fails when tension and release are out of proportion. Dunbar instructs improvisers
+              to match the <strong>duration of harmonic departure</strong> with an equally clear, rhythmically
+              grounded arrival on strong chord tones of the tonic.
+            </p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- CHAPTER 3 -->
-  <section id="chap-2" class="chapter">
-    <div class="card">
-      <span class="badge">Chapter 3 • Complete 24-Scale Catalog</span>
-      <h2 style="margin-top:0.4rem;">All 24 Convergent Scales (Piano & Guitar Fretboard)</h2>
-      <p style="font-size:0.9rem;">Select any of Dunbar’s 24 convergent scales below. All notes automatically transpose to your chosen <strong>Target Key</strong>, illuminate on both the <strong>piano keyboard</strong> and <strong>guitar fretboard</strong>, and play back in the crisp treble register.</p>
-
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.75rem;">
-        <div>
-          <strong id="active-scale-heading" style="color:var(--accent);font-size:1.05rem;">#1: Suspended b9 Pentatonic</strong>
-          <span id="active-scale-spelling" class="scale-notes" style="margin-left:0.5rem;"></span>
-        </div>
-        <div style="display:flex;gap:0.5rem;">
-          <button class="btn btn-primary" onclick="playSelectedScale(true)">▶ Play Scale → Tonic</button>
-          <button class="btn" onclick="playSelectedScale(false)">▶ Play Ascending/Descending</button>
+      <div class="card">
+        <h3>Audition: Standard Diatonic vs. Convergent Resolution</h3>
+        <p>
+          Compare a standard dominant resolution (<strong id="cadencePlain">C7 &rarr; Fmaj7</strong>) against
+          Dunbar Scale #1 (<strong id="cadenceConv">C7(b9) &rarr; Fmaj7</strong>) voiced in a clear treble register.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button onclick="playDiatonicDemo()">Play Standard V7 &rarr; I</button>
+          <button class="primary" onclick="playSelectedScaleResolution(0)">Play Dunbar Scale #1 &rarr; I</button>
         </div>
       </div>
+    </section>
 
-      <!-- Piano -->
-      <div class="piano-wrap">
-        <div id="piano-kb" class="piano"></div>
-      </div>
-
-      <!-- Guitar Fretboard -->
-      <div class="fretboard-wrap">
-        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.25rem;"><strong>Guitar Fretboard (Standard Tuning E–A–D–G–B–E, Frets 0–12)</strong> • Gold = Target Tonic, Blue = Convergent Scale Tone (Tap any dot to hear note)</div>
-        <div id="guitar-fb" class="fretboard"></div>
-        <div id="guitar-fret-nums" class="fb-fret-nums"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.75rem;">
-        <h3 style="margin:0;">Browse All 24 Convergent Scales</h3>
-        <select id="family-filter" onchange="renderScaleGrid()">
-          <option value="ALL">All 6 Parent Families (24 Scales)</option>
-          <option value="Major Modes">1. Major Scale Modes (#1–#4)</option>
-          <option value="Melodic Minor">2. Melodic Minor Modes (#5–#9)</option>
-          <option value="Symmetrical Diminished">3. Symmetrical Diminished (#10–#13)</option>
-          <option value="Whole-Tone">4. Whole-Tone & Augmented (#14–#16)</option>
-          <option value="Dunbar Synthetic">5. Dunbar Synthetic Hybrids (#17–#20)</option>
-          <option value="Dunbar Blues">6. Dunbar Blues & Pentatonic (#21–#24)</option>
-        </select>
-      </div>
-      <div id="scale-grid" class="scale-grid"></div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 4 -->
-  <section id="chap-3" class="chapter">
-    <div class="card">
-      <span class="badge">Chapter 4 • Improvisation Lab</span>
-      <h2 style="margin-top:0.4rem;">4-Bar ii–V–I Turnaround Builder</h2>
-      <p style="font-size:0.9rem;">In Dunbar’s method, bars 1–3 act as a unified runway of tension leading into bar 4 (the target tonic). Choose a scale for the <strong>ii7</strong> bar and the <strong>V7alt</strong> bar to hear how contrasting tension colors converge on <strong>Imaj7</strong>.</p>
-      <div class="grid-2">
-        <div class="card" style="background:var(--surface-alt);margin:0;">
-          <label style="font-size:0.82rem;font-weight:700;color:var(--blue);">Bar 1–2 (ii7 / V7 Approach Scale):</label>
-          <select id="turnaround-s1" style="width:100%;margin-top:0.35rem;"></select>
-        </div>
-        <div class="card" style="background:var(--surface-alt);margin:0;">
-          <label style="font-size:0.82rem;font-weight:700;color:var(--rose);">Bar 3 (Climactic V7alt Convergence Scale):</label>
-          <select id="turnaround-s2" style="width:100%;margin-top:0.35rem;"></select>
-        </div>
-      </div>
-      <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.6rem;">
-        <button class="btn btn-primary" onclick="playTurnaround()">▶ Play 4-Bar ii–V–I Convergence Line</button>
-      </div>
-      <p id="turnaround-readout" class="scale-notes" style="margin-top:0.75rem;"></p>
-    </div>
-  </section>
-
-  <!-- CHAPTER 5 -->
-  <section id="chap-4" class="chapter">
-    <div class="card">
-      <span class="badge">Chapter 5 • Composition & Arranging</span>
-      <h2 style="margin-top:0.4rem;">Cadenza Chaining & Polychordal Voicings</h2>
-      <p style="font-size:0.9rem;">Composers and arrangers use Dunbar’s 24 scales to stack upper-structure triads over a dominant pedal, generating "tension toward tension" before resolving cleanly to the tonic chord.</p>
-      <div class="grid-2">
-        <div class="card" style="background:var(--surface-alt);margin:0;">
-          <h3>Upper-Structure Dominant Voicings</h3>
-          <p style="font-size:0.86rem;color:var(--muted);">Audition bright treble-register polychords derived from Dunbar’s Altered, Lydian Dominant, and Diminished families resolving to <span class="target-key-label">F Major</span>:</p>
-          <div style="display:flex;flex-direction:column;gap:0.5rem;">
-            <button class="btn" onclick="playVoicing('us6')">▶ US VI Triad (A / C7) → Imaj9</button>
-            <button class="btn" onclick="playVoicing('usb5')">▶ US bV Triad (Gb / C7) → Imaj9</button>
-            <button class="btn" onclick="playVoicing('us3')">▶ US III Triad (E / C7alt) → Imaj9</button>
+    <!-- CHAPTER 2 -->
+    <section id="chap2" class="chapter">
+      <div class="card">
+        <h2>2. The Circle of Gravities</h2>
+        <p>
+          In Dunbar’s central diagram, the target tonic sits at the center while <strong>24 convergent scale sources</strong>
+          orbit the dominant function. Click any numbered node on the circle below to inspect its intervals and hear it resolve.
+        </p>
+        <div class="grid-2">
+          <div class="circle-wrap">
+            <svg id="gravitySvg" viewBox="0 0 420 420"></svg>
+            <small style="color:var(--muted); margin-top:6px;">Click any outer scale node (1–24) to audition</small>
+          </div>
+          <div class="card" style="margin:0; background:var(--surface-2);">
+            <span class="badge gold" id="circleScaleBadge">Scale #1</span>
+            <span class="badge" id="circleFamilyBadge">Major / Pentatonic Subset</span>
+            <h3 id="circleScaleTitle" style="margin-top:8px;">Bb Pentatonic / Fsus2 Subset</h3>
+            <p id="circleScaleDesc">
+              Omits the major 3rd of the dominant while spotlighting the b9 and tonic, creating a suspended pull home.
+            </p>
+            <p><strong>Dominant Chord:</strong> <span id="circleDomLabel">C7(b9)</span></p>
+            <p><strong>Scale Notes:</strong> <span id="circleNotesLabel" style="color:var(--gold); font-weight:700;"></span></p>
+            <p><strong>Tensions vs. Dominant Root:</strong> <span id="circleDegreesLabel"></span></p>
+            <button class="primary" onclick="playCurrentScale()">Play Scale &amp; Resolution</button>
           </div>
         </div>
-        <div class="card" style="background:var(--surface-alt);margin:0;">
-          <h3>Multi-Scale Cadenza Chain</h3>
-          <p style="font-size:0.86rem;color:var(--muted);">Chains three convergent scales in rapid succession—<strong>Whole-Tone (#14) → Half-Whole Diminished (#10) → Altered (#5)</strong>—before landing on the tonic.</p>
-          <button class="btn btn-primary" onclick="playCadenza()">▶ Play 3-Scale Cadenza → Home</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="chap3" class="chapter">
+      <div class="card">
+        <h2>3. The 24 Convergent Scales Explorer</h2>
+        <p>
+          Filter by Dunbar’s six parent sound families, select any scale, and click individual keys or frets to hear each tone.
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;" id="familyFilters"></div>
+
+        <div class="scale-grid" id="scaleGrid"></div>
+
+        <div class="card" style="margin-top:16px; background:var(--surface-2);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <span class="badge gold" id="expBadge">Scale #1</span>
+              <strong id="expTitle" style="font-size:1.1rem;"></strong>
+              <div style="font-size:0.85rem; color:var(--muted);" id="expMeta"></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button onclick="playScaleOnly()">Play Scale Only</button>
+              <button class="primary" onclick="playCurrentScale()">Play Scale + Resolution</button>
+            </div>
+          </div>
+
+          <h4 style="margin:14px 0 4px 0; font-size:0.88rem; color:var(--muted);">2-Octave Piano Keyboard (Gold = Target Tonic, Blue = Convergent Scale)</h4>
+          <div class="piano" id="pianoBoard"></div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:14px;">
+            <h4 style="margin:0; font-size:0.88rem; color:var(--muted);">Guitar Fretboard Visualizer</h4>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="tuningSelect" onchange="renderFretboard()">
+                <option value="standard" selected>Standard Tuning (E A D G B E)</option>
+                <option value="dropd">Drop D Tuning (D A D G B E)</option>
+                <option value="fourths">All Fourths (E A D G C F)</option>
+              </select>
+              <select id="posSelect" onchange="renderFretboard()">
+                <option value="0-12" selected>Full Neck (Frets 0–12)</option>
+                <option value="0-4">Open / Pos I (Frets 0–4)</option>
+                <option value="4-8">Mid Neck / Pos V (Frets 4–8)</option>
+                <option value="7-12">Upper Neck / Pos VIII (Frets 7–12)</option>
+              </select>
+            </div>
+          </div>
+          <div class="fretboard-wrap">
+            <table class="fretboard" id="fretboardTable"></table>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section id="chap4" class="chapter">
+      <div class="card">
+        <h2>4. Turnaround Lab &amp; Cadenza Creation</h2>
+        <p>
+          Instead of switching scales every two beats, Dunbar treats the entire <strong>ii&ndash;V</strong> runway
+          as an open field for convergent tension before resolving cleanly in Bars 3–4.
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px;">
+          <label for="turnaroundScaleSelect"><strong>Bar 2 Dominant Scale:</strong></label>
+          <select id="turnaroundScaleSelect"></select>
+          <button class="primary" onclick="playTurnaround()">Play 4-Bar ii&ndash;V&ndash;I Progression</button>
+        </div>
+
+        <div class="turnaround-bars">
+          <div class="bar-box" id="bar0">
+            <div class="chord-label" id="bar0Chord">Gm7</div>
+            <div class="func-label">Bar 1: Subdominant (ii7)</div>
+            <div style="font-size:0.8rem; color:var(--accent);">Dorian Setup</div>
+          </div>
+          <div class="bar-box" id="bar1">
+            <div class="chord-label" id="bar1Chord">C7alt</div>
+            <div class="func-label">Bar 2: Convergent Dominant (V7)</div>
+            <div style="font-size:0.8rem; color:var(--gold);" id="bar1ScaleLabel">Scale #1</div>
+          </div>
+          <div class="bar-box" id="bar2">
+            <div class="chord-label" id="bar2Chord">Fmaj7</div>
+            <div class="func-label">Bar 3: Tonic Arrival (Imaj7)</div>
+            <div style="font-size:0.8rem; color:var(--green);">Gravity Release</div>
+          </div>
+          <div class="bar-box" id="bar3">
+            <div class="chord-label" id="bar3Chord">F6 / Am7</div>
+            <div class="func-label">Bar 4: Harmonic Settle</div>
+            <div style="font-size:0.8rem; color:var(--muted);">Consonant Landing</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Chaining Scales for Cadenzas ("Tension Toward Tension")</h3>
+        <p>
+          For unaccompanied solo breaks or big-band shout cadenzas, Dunbar chains two contrasting convergent scales
+          back-to-back over a sustained dominant pedal before landing on the tonic.
+        </p>
+        <div class="grid-2">
+          <div class="card" style="margin:0; background:var(--surface-2);">
+            <h3>Cadenza Chain A: Symmetrical &rarr; Altered</h3>
+            <p>Chains <strong>Scale #11 (Half-Whole Diminished)</strong> into <strong>Scale #6 (Super Locrian)</strong> over <strong class="domRef">C7</strong>, resolving to <strong class="tonRef">Fmaj7</strong>.</p>
+            <button class="primary" onclick="playCadenzaChain(10, 5)">Play Cadenza Chain A</button>
+          </div>
+          <div class="card" style="margin:0; background:var(--surface-2);">
+            <h3>Cadenza Chain B: Whole-Tone &rarr; Dunbar Blues</h3>
+            <p>Chains <strong>Scale #15 (Whole-Tone)</strong> into <strong>Scale #22 (Dunbar Hybrid Blues)</strong> over <strong class="domRef">C7</strong>, resolving to <strong class="tonRef">Fmaj7</strong>.</p>
+            <button class="primary" onclick="playCadenzaChain(14, 21)">Play Cadenza Chain B</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section id="chap5" class="chapter">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="margin-bottom:4px;">5. Master 24-Scale Reference Sheet</h2>
+            <p style="margin:0; color:var(--muted);">Transposed dynamically to <strong id="printKeyName">F Major</strong> (Dominant: <strong id="printDomName">C7alt</strong>)</p>
+          </div>
+          <button class="primary no-print" onclick="window.print()">Print / Save Reference Sheet</button>
+        </div>
+
+        <div style="overflow-x:auto; margin-top:16px;">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Scale / Source Name</th>
+                <th>Harmonic Family</th>
+                <th>Intervals (vs. V7 Root)</th>
+                <th>Transposed Pitches</th>
+              </tr>
+            </thead>
+            <tbody id="refTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
 
 <script>
-const NOTE_NAMES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+const NOTE_NAMES_FLAT = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
 
-// Intervals measured in semitones relative to the TARGET TONIC (0 = Tonic, 7 = Dominant root)
+// Intervals are semitones above the Dominant (V7) root (0 = V7 root, 5 = Target Tonic I)
 const SCALES = [
-  { id: 1,  name: "Suspended b9 Pentatonic", family: "Major Modes", intervals: [5, 7, 8, 0, 2], desc: "Dunbar's signature opening scale over V7(b9). Omits the 3rd of V7 while stressing b9 and Tonic." },
-  { id: 2,  name: "Mixolydian b6 (5th Mode Melodic Minor)", family: "Major Modes", intervals: [7, 9, 11, 0, 2, 3, 5], desc: "Smooth transition scale bridging major diatonic warmth with a minor b6 pull toward the tonic." },
-  { id: 3,  name: "Phrygian Dominant (5th Harmonic Minor)", family: "Major Modes", intervals: [7, 8, 11, 0, 2, 3, 5], desc: "Classic Spanish/bebop dominant color featuring both b9 and b13 resolving down by half-step." },
-  { id: 4,  name: "Ionian #5 / Augmented Major", family: "Major Modes", intervals: [0, 2, 4, 5, 8, 9, 11], desc: "Bright tonic-centric scale using the #5 (b13 of V7) to create forward harmonic momentum." },
-
-  { id: 5,  name: "Super Locrian (Altered Dominant)", family: "Melodic Minor", intervals: [7, 8, 10, 11, 1, 3, 5], desc: "Maximum dominant tension containing b9, #9, b5, and #5—all resolving stepwise into the tonic." },
-  { id: 6,  name: "Lydian Dominant (Overtone Scale)", family: "Melodic Minor", intervals: [7, 9, 11, 1, 2, 4, 5], desc: "Acoustic #11 dominant color ideal for tritone substitutions and bright modal convergence." },
-  { id: 7,  name: "Locrian #2 (Half-Diminished)", family: "Melodic Minor", intervals: [11, 1, 2, 4, 5, 7, 9], desc: "Built on the 7th degree of the tonic key, emphasizing crisp guide tones (3rd and 7th of V7)." },
-  { id: 8,  name: "Lydian Augmented", family: "Melodic Minor", intervals: [3, 5, 7, 9, 11, 0, 2], desc: "Superimposes bIII+maj7 over the dominant root for lush upper-structure extensions." },
-  { id: 9,  name: "Dorian b2 (Phrygian #6)", family: "Melodic Minor", intervals: [2, 3, 5, 7, 9, 11, 0], desc: "Reframes the ii7 chord with a Phrygian b2 inflection before landing on the tonic." },
-
-  { id: 10, name: "Half-Whole Symmetrical Diminished", family: "Symmetrical Diminished", intervals: [7, 8, 10, 11, 1, 2, 4, 5], desc: "8-note symmetrical dominant scale combining b9, #9, #11, and natural 13." },
-  { id: 11, name: "Whole-Half Diminished (Tonic Dim)", family: "Symmetrical Diminished", intervals: [0, 2, 3, 5, 6, 8, 9, 11], desc: "Creates auxiliary diminished suspension directly over the tonic or dominant pedal." },
-  { id: 12, name: "Diminished Triad Pair (V7 + bVII)", family: "Symmetrical Diminished", intervals: [7, 11, 2, 5, 8, 11], desc: "Interlocking diminished arpeggios outlining the V7(b9) shell." },
-  { id: 13, name: "Tritone Diminished Hexatonic", family: "Symmetrical Diminished", intervals: [7, 10, 1, 4, 5, 11], desc: "Symmetrical minor-third axis dividing the octave into four converging pull points." },
-
-  { id: 14, name: "Pure Whole-Tone Dominant", family: "Whole-Tone", intervals: [7, 9, 11, 1, 3, 5], desc: "Floating, rootless symmetry that erases diatonic gravity until snapping onto the tonic." },
-  { id: 15, name: "Whole-Tone + Tonic Anchor", family: "Whole-Tone", intervals: [7, 9, 11, 0, 1, 3, 5], desc: "Injects the target tonic note directly into the whole-tone field as an audible homing beacon." },
-  { id: 16, name: "Augmented Hexatonic (Symmetrical)", family: "Whole-Tone", intervals: [0, 3, 4, 7, 8, 11], desc: "Alternating minor thirds and half-steps yielding dual major triads a major third apart." },
-
-  { id: 17, name: "Dunbar Synthetic Diminished #1", family: "Dunbar Synthetic", intervals: [7, 8, 11, 0, 1, 4, 5], desc: "Combines the lower half of Phrygian Dominant with an upper symmetrical diminished tetrachord." },
-  { id: 18, name: "Dunbar Synthetic Altered-Major", family: "Dunbar Synthetic", intervals: [7, 8, 10, 0, 2, 4, 5], desc: "Pairs an altered dominant bottom (1, b9, #9) with a serene major-scale upper tetrachord." },
-  { id: 19, name: "Dunbar Double-Harmonic Convergence", family: "Dunbar Synthetic", intervals: [0, 1, 4, 5, 7, 8, 11], desc: "Two leading-tone half-step resolutions (b2→1 and 7→1) framing the tonic." },
-  { id: 20, name: "Dunbar Chromatic Enclosure Scale", family: "Dunbar Synthetic", intervals: [11, 1, 0, 4, 6, 5, 7], desc: "Designed around half-step target enclosures around the 1st, 3rd, and 5th of the tonic." },
-
-  { id: 21, name: "The Dunbar Blues Scale (Hybrid)", family: "Dunbar Blues", intervals: [0, 2, 3, 4, 5, 6, 7, 9, 10], desc: "Dunbar's famed 9-note hybrid fusing the minor blues scale with major pentatonic color tones." },
-  { id: 22, name: "Altered Dominant Pentatonic", family: "Dunbar Blues", intervals: [7, 11, 1, 3, 5], desc: "Five-note distillation of the altered scale (1, 3, #11, b13, b7) for angular phrasing." },
-  { id: 23, name: "bVI Major Pentatonic over V7", family: "Dunbar Blues", intervals: [8, 10, 0, 3, 5], desc: "Playing a major pentatonic a half-step above V7 produces effortless b9, #9, b13, and tonic tones." },
-  { id: 24, name: "II Major Pentatonic (Lydian Color)", family: "Dunbar Blues", intervals: [2, 4, 6, 9, 11], desc: "Superimposes D major pentatonic over F major/C7 for shimmering #11 and 9th extensions." }
+  { id: 1, name: "Dunbar Scale #1 (b9 Sus Pentatonic)", family: "Major Modes", intervals: [0, 1, 5, 7, 10], degs: "1, b9, 11, 5, b7", desc: "Omits the 3rd of V7 while spotlighting the b9 and target tonic for a suspended pull." },
+  { id: 2, name: "Phrygian Dominant (5th Mode Harm. Minor)", family: "Major Modes", intervals: [0, 1, 4, 5, 7, 8, 10], degs: "1, b9, 3, 11, 5, b13, b7", desc: "Classic Spanish/bebop dominant sound containing both the b9 and b13." },
+  { id: 3, name: "Mixolydian b6 (5th Mode Melodic Minor)", family: "Major Modes", intervals: [0, 2, 4, 5, 7, 8, 10], degs: "1, 9, 3, 11, 5, b13, b7", desc: "Combines a natural 9th with a dark b13 resolution vector." },
+  { id: 4, name: "bII Major Pentatonic Subset", family: "Major Modes", intervals: [1, 3, 5, 8, 10], degs: "b9, #9, 11, b13, b7", desc: "Pure upper-structure pentatonic a half-step above the dominant root." },
+  { id: 5, name: "Lydian Dominant (4th Mode Melodic Minor)", family: "Melodic Minor", intervals: [0, 2, 4, 6, 7, 9, 10], degs: "1, 9, 3, #11, 5, 13, b7", desc: "Bright #11 tension widely used for tritone-related dominant colors." },
+  { id: 6, name: "Super Locrian / Altered Scale", family: "Melodic Minor", intervals: [0, 1, 3, 4, 6, 8, 10], degs: "1, b9, #9, 3, b5/#11, b13, b7", desc: "Contains every altered tension (b9, #9, #11, b13) over a dominant 7th shell." },
+  { id: 7, name: "Altered Pentatonic Cell", family: "Melodic Minor", intervals: [1, 3, 4, 8, 10], degs: "b9, #9, 3, b13, b7", desc: "Five-note melodic minor fragment built directly on the altered extensions." },
+  { id: 8, name: "Tritone Melodic Minor (bII Melodic Minor)", family: "Melodic Minor", intervals: [1, 3, 4, 6, 8, 10, 0], degs: "b9, #9, 3, #11, b13, b7, 1", desc: "Identical pitch collection to Super Locrian, phrased from the b9 root." },
+  { id: 9, name: "Locrian #2 over Dominant (b5 / 9 Color)", family: "Melodic Minor", intervals: [0, 2, 3, 5, 6, 8, 10], degs: "1, 9, #9, 11, b5, b13, b7", desc: "Creates a tense minor-7b5 upper structure over the dominant bass." },
+  { id: 10, name: "Melodic Minor b5 Triad Pair", family: "Melodic Minor", intervals: [0, 4, 6, 8, 10, 1], degs: "1, 3, b5, b13, b7, b9", desc: "Hexatonic pairing of whole-tone chord tones with the b9." },
+  { id: 11, name: "Half-Whole Diminished (Dom. Diminished)", family: "Symmetrical Diminished", intervals: [0, 1, 3, 4, 6, 7, 9, 10], degs: "1, b9, #9, 3, #11, 5, 13, b7", desc: "8-note symmetrical scale combining b9/#9/#11 with a natural 5th and 13th." },
+  { id: 12, name: "Whole-Half Diminished (Passing Dim.)", family: "Symmetrical Diminished", intervals: [0, 2, 3, 5, 6, 8, 9, 11], degs: "1, 9, #9, 11, b5, b13, 13, 7", desc: "Creates intense chromatic side-slipping tension right before the tonic lands." },
+  { id: 13, name: "Diminished Triad Pair (I° + bII°)", family: "Symmetrical Diminished", intervals: [0, 1, 3, 4, 6, 7], degs: "1, b9, #9, 3, b5, 5", desc: "Compact 6-note symmetrical cell ideal for fast sequential patterns." },
+  { id: 14, name: "Upper Diminished 7th Arpeggio", family: "Symmetrical Diminished", intervals: [1, 4, 7, 10], degs: "b9, 3, 5, b7", desc: "Classic V7b9 arpeggio outlining the symmetrical diminished core." },
+  { id: 15, name: "Whole-Tone Scale", family: "Whole-Tone", intervals: [0, 2, 4, 6, 8, 10], degs: "1, 9, 3, #11, #5, b7", desc: "Symmetrical 6-note scale maximizing augmented and tritone harmonic suspension." },
+  { id: 16, name: "Augmented Triad Pair (V+ & bII+)", family: "Whole-Tone", intervals: [0, 1, 4, 5, 8, 9], degs: "1, b9, 3, 11, #5, 13", desc: "Interlocking augmented triads a half-step apart for dramatic cadenza runs." },
+  { id: 17, name: "Whole-Tone + b9 Hybrid", family: "Whole-Tone", intervals: [0, 1, 2, 4, 6, 8, 10], degs: "1, b9, 9, 3, #11, #5, b7", desc: "Adds the biting b9 semitone pull into a standard whole-tone frame." },
+  { id: 18, name: "Dunbar Synthetic #1 (b9 / 3 / #11 / 5)", family: "Dunbar Synthetic", intervals: [0, 1, 4, 6, 7, 10], degs: "1, b9, 3, #11, 5, b7", desc: "Combines the major 3rd and natural 5th with b9 and #11." },
+  { id: 19, name: "Dunbar Synthetic #2 (Bebop Altered)", family: "Dunbar Synthetic", intervals: [0, 1, 3, 4, 7, 8, 10, 11], degs: "1, b9, #9, 3, 5, b13, b7, 7", desc: "8-note chromatic dominant scale engineered to place chord tones on downbeats." },
+  { id: 20, name: "Dunbar Synthetic #3 (Double Tritone)", family: "Dunbar Synthetic", intervals: [0, 1, 4, 6, 7, 10], degs: "1, b9, 3, #11, 5, b7", desc: "Pairs two tritone intervals (3–b7 and b9–5) for crisp angular lines." },
+  { id: 21, name: "Dunbar Synthetic #4 (Maj7 over Dom7)", family: "Dunbar Synthetic", intervals: [0, 4, 5, 7, 9, 10], degs: "1, 3, 11, 5, 13, b7", desc: "Anticipates the target tonic triad directly over the active dominant bass." },
+  { id: 22, name: "Dunbar Hybrid Blues Scale", family: "Dunbar Blues", intervals: [0, 2, 3, 4, 5, 6, 7, 9, 10], degs: "1, 9, #9, 3, 11, b5, 5, 13, b7", desc: "Fuses the minor blues scale with major 3rd, 9th, and 13th colors." },
+  { id: 23, name: "Tonic Minor Blues over V7", family: "Dunbar Blues", intervals: [5, 8, 10, 11, 0, 3], degs: "11, b13, b7, 7, 1, #9", desc: "Plays the target key's minor blues scale directly across the dominant bar." },
+  { id: 24, name: "Dominant Pentatonic Blues", family: "Dunbar Blues", intervals: [0, 3, 4, 7, 10], degs: "1, #9, 3, 5, b7", desc: "Punchy blues-inflected dominant cell bridging outside lines back to the groove." }
 ];
 
-let targetKey = 5; // F
-let selectedScaleId = 1;
-let highOctave = true;
-let tempoBpm = 112;
+let targetTonic = 5; // F (5 semitones above C)
+let selectedScaleIdx = 0;
+let activeFamily = "All";
 let audioCtx = null;
 
-function getAudioContext() {
-  if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass) {
-      audioCtx = new AudioContextClass();
-    }
-  }
-  return audioCtx;
+function getDominantRoot() {
+  return (targetTonic + 7) % 12;
 }
 
-function unlockAudio(playTestChime = false) {
-  const ctx = getAudioContext();
-  if (!ctx) return;
-  if (ctx.state === "suspended") {
-    ctx.resume();
+function noteName(pc) {
+  return NOTE_NAMES_FLAT[((pc % 12) + 12) % 12];
+}
+
+function unlockAudio() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
   }
-  // Play silent buffer to unlock iOS WebKit audio hardware
-  const buffer = ctx.createBuffer(1, 1, 22050);
-  const source = ctx.createBufferSource();
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+  // Play brief silent buffer to unlock iOS Safari Web Audio
+  const buffer = audioCtx.createBuffer(1, 1, 22050);
+  const source = audioCtx.createBufferSource();
   source.buffer = buffer;
-  source.connect(ctx.destination);
+  source.connect(audioCtx.destination);
   source.start(0);
 
-  const badge = document.getElementById("audio-status");
-  badge.textContent = "Audio: Active (" + ctx.state + ")";
-  badge.style.color = "#34d399";
-  badge.style.borderColor = "#34d399";
-
-  if (playTestChime) {
-    const baseMidi = 60 + targetKey + (highOctave ? 12 : 0);
-    playNoteMidi(baseMidi, ctx.currentTime, 0.25, 0.25);
-    playNoteMidi(baseMidi + 7, ctx.currentTime + 0.08, 0.35, 0.22);
-  }
+  const btn = document.getElementById("unlockAudioBtn");
+  btn.textContent = "Sound Ready";
+  btn.classList.remove("gold-btn");
+  btn.classList.add("active");
 }
 
-// Auto-unlock on first touch anywhere
-["touchstart", "touchend", "mousedown", "keydown"].forEach(evt => {
-  window.addEventListener(evt, () => {
-    const ctx = getAudioContext();
-    if (ctx && ctx.state === "suspended") {
-      unlockAudio(false);
-    }
-  }, { passive: true });
-});
+document.addEventListener("touchstart", function initOnce() {
+  unlockAudio();
+  document.removeEventListener("touchstart", initOnce);
+}, { passive: true });
 
 function midiToFreq(midi) {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 
-// Bright electric-piano style synth in treble register so iPhone speakers reproduce it clearly
-function playNoteMidi(midi, startTime, duration = 0.45, gainLevel = 0.24) {
-  const ctx = getAudioContext();
-  if (!ctx) return;
-  if (ctx.state === "suspended") ctx.resume();
+function playTone(midi, startTime, duration, gainLevel = 0.16) {
+  if (!audioCtx) unlockAudio();
+  if (audioCtx.state === "suspended") audioCtx.resume();
 
-  // Keep floor at C4 (60) so phone speakers never lose notes
+  // Keep voicings in clear treble/midrange (C4 = 60 and above) so mobile speakers reproduce them cleanly
   let adjustedMidi = midi;
-  while (adjustedMidi < 60) adjustedMidi += 12;
-  while (adjustedMidi > 96) adjustedMidi -= 12;
+  while (adjustedMidi < 57) adjustedMidi += 12;
 
   const freq = midiToFreq(adjustedMidi);
-  const now = Math.max(ctx.currentTime, startTime);
+  const osc1 = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
 
-  const masterGain = ctx.createGain();
-  masterGain.gain.setValueAtTime(0.0001, now);
-  masterGain.gain.linearRampToValueAtTime(gainLevel, now + 0.015);
-  masterGain.gain.exponentialRampToValueAtTime(gainLevel * 0.45, now + duration * 0.45);
-  masterGain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.08);
-  masterGain.connect(ctx.destination);
+  osc1.type = "triangle";
+  osc2.type = "sine";
+  osc1.frequency.setValueAtTime(freq, startTime);
+  osc2.frequency.setValueAtTime(freq * 2, startTime); // subtle 2nd harmonic warmth
 
-  // Fundamental (triangle) + 2nd harmonic (sine) + subtle 3rd harmonic for clarity
-  const partials = [
-    { mult: 1, type: "triangle", amp: 0.7 },
-    { mult: 2, type: "sine", amp: 0.25 },
-    { mult: 3, type: "sine", amp: 0.08 }
-  ];
+  const subGain = audioCtx.createGain();
+  subGain.gain.setValueAtTime(0.28, startTime);
 
-  partials.forEach(p => {
-    const osc = ctx.createOscillator();
-    const pGain = ctx.createGain();
-    osc.type = p.type;
-    osc.frequency.setValueAtTime(freq * p.mult, now);
-    pGain.gain.setValueAtTime(p.amp, now);
-    osc.connect(pGain);
-    pGain.connect(masterGain);
-    osc.start(now);
-    osc.stop(now + duration + 0.1);
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.linearRampToValueAtTime(gainLevel, startTime + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+  osc1.connect(gain);
+  osc2.connect(subGain);
+  subGain.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc1.start(startTime);
+  osc2.start(startTime);
+  osc1.stop(startTime + duration + 0.03);
+  osc2.stop(startTime + duration + 0.03);
+}
+
+function playChord(midis, startTime, duration, gainLevel = 0.09) {
+  midis.forEach(m => playTone(m, startTime, duration, gainLevel));
+}
+
+function getBeatSec() {
+  const bpm = Number(document.getElementById("tempoSlider").value) || 116;
+  return 60 / bpm;
+}
+
+function getScaleMidis(scaleObj) {
+  const domRoot = getDominantRoot();
+  const baseMidi = 60 + domRoot; // C4..B4
+  return scaleObj.intervals.map((iv, idx) => {
+    let m = baseMidi + iv;
+    if (idx > 0 && m <= baseMidi) m += 12;
+    return m;
   });
 }
 
-function playChordMidi(midiArray, startTime, duration = 0.9, gainLevel = 0.18) {
-  midiArray.forEach((m, idx) => {
-    playNoteMidi(m, startTime + idx * 0.025, duration, gainLevel);
+function getDomChordMidis() {
+  const d = 60 + getDominantRoot();
+  return [d, d + 4, d + 10, d + 13]; // Root, 3, b7, b9
+}
+
+function getTonicChordMidis() {
+  const t = 60 + targetTonic;
+  return [t, t + 4, t + 7, t + 11]; // Root, 3, 5, 7
+}
+
+function playScaleOnly() {
+  unlockAudio();
+  const sc = SCALES[selectedScaleIdx];
+  const midis = getScaleMidis(sc);
+  const beat = getBeatSec() * 0.55;
+  const now = audioCtx.currentTime + 0.04;
+
+  midis.forEach((m, i) => {
+    playTone(m, now + i * beat, beat * 0.92, 0.18);
+    highlightVisualPitch(m % 12, i * beat * 1000, beat * 850);
   });
 }
 
-function getTransposedScaleNotes(scaleObj) {
-  return scaleObj.intervals.map(iv => (targetKey + iv) % 12);
+function playCurrentScale() {
+  playSelectedScaleResolution(selectedScaleIdx);
 }
 
-function formatScaleSpelling(scaleObj) {
-  return getTransposedScaleNotes(scaleObj).map(pc => NOTE_NAMES[pc]).join(" – ");
-}
+function playSelectedScaleResolution(idx) {
+  unlockAudio();
+  const sc = SCALES[idx];
+  const midis = getScaleMidis(sc);
+  const beat = getBeatSec() * 0.52;
+  const now = audioCtx.currentTime + 0.05;
 
-function playSelectedScale(withResolution = true) {
-  unlockAudio(false);
-  const ctx = getAudioContext();
-  const scale = SCALES.find(s => s.id === selectedScaleId) || SCALES[0];
-  const stepSec = 60 / tempoBpm * 0.55;
-  const octShift = highOctave ? 12 : 0;
-  const baseRoot = 60 + targetKey + octShift; // C4-B4 or C5-B5
+  // Dominant backing shell
+  playChord(getDomChordMidis(), now, midis.length * beat + 0.1, 0.065);
 
-  let t = ctx.currentTime + 0.04;
-
-  // Build ascending MIDI pitches
-  let prevMidi = baseRoot - 1;
-  const midiSeq = scale.intervals.map(iv => {
-    let candidate = baseRoot + iv;
-    while (candidate <= prevMidi) candidate += 12;
-    prevMidi = candidate;
-    return candidate;
+  midis.forEach((m, i) => {
+    playTone(m, now + i * beat, beat * 0.9, 0.17);
+    highlightVisualPitch(m % 12, i * beat * 1000, beat * 850);
   });
 
-  // Highlight piano & guitar notes in real time
-  midiSeq.forEach((m, i) => {
-    playNoteMidi(m, t + i * stepSec, stepSec * 0.92, 0.25);
-    setTimeout(() => highlightPitchClass(m % 12, stepSec * 850), i * stepSec * 1000);
-  });
-
-  t += midiSeq.length * stepSec + 0.08;
-
-  if (withResolution) {
-    // Resolve to bright Imaj9 chord in treble register
-    const tonicChord = [baseRoot, baseRoot + 4, baseRoot + 7, baseRoot + 11, baseRoot + 14];
-    playChordMidi(tonicChord, t, 1.15, 0.16);
-    setTimeout(() => highlightPitchClass(targetKey, 900), (midiSeq.length * stepSec + 0.08) * 1000);
-  }
+  // Resolve to target tonic note + Imaj7 chord
+  const resolveTime = now + midis.length * beat + 0.05;
+  const tonicMidi = 60 + targetTonic + (60 + targetTonic < midis[midis.length - 1] ? 12 : 0);
+  playTone(tonicMidi, resolveTime, beat * 2.2, 0.2);
+  playChord(getTonicChordMidis(), resolveTime, beat * 2.4, 0.09);
+  highlightVisualPitch(targetTonic, (midis.length * beat + 0.05) * 1000, beat * 2000);
 }
 
-function playProgression(mode) {
-  unlockAudio(false);
-  const ctx = getAudioContext();
-  const octShift = highOctave ? 12 : 0;
-  const root = 60 + targetKey + octShift;
-  let t = ctx.currentTime + 0.05;
+function playDiatonicDemo() {
+  unlockAudio();
+  const dom = getDominantRoot();
+  const majorIntervals = [0, 2, 4, 5, 7, 9, 10]; // Mixolydian
+  const baseMidi = 60 + dom;
+  const midis = majorIntervals.map(iv => baseMidi + iv);
+  const beat = getBeatSec() * 0.52;
+  const now = audioCtx.currentTime + 0.05;
 
-  if (mode === "diatonic") {
-    // V7 (C7 in F) -> Imaj7 (Fmaj7)
-    const v7 = [root + 7, root + 11, root + 14, root + 17];
-    const imaj7 = [root, root + 4, root + 7, root + 11];
-    playChordMidi(v7, t, 0.9, 0.16);
-    playChordMidi(imaj7, t + 1.0, 1.2, 0.16);
-  } else {
-    // Dunbar Scale #1 arpeggiated into Imaj9
-    const s1 = SCALES[0];
-    s1.intervals.forEach((iv, i) => {
-      playNoteMidi(root + iv, t + i * 0.18, 0.35, 0.24);
-    });
-    const imaj9 = [root, root + 4, root + 7, root + 11, root + 14];
-    playChordMidi(imaj9, t + 1.05, 1.25, 0.16);
-  }
+  playChord([baseMidi, baseMidi + 4, baseMidi + 7, baseMidi + 10], now, midis.length * beat, 0.065);
+  midis.forEach((m, i) => playTone(m, now + i * beat, beat * 0.9, 0.17));
+
+  const resTime = now + midis.length * beat + 0.05;
+  playChord(getTonicChordMidis(), resTime, beat * 2.4, 0.09);
 }
 
 function playTurnaround() {
-  unlockAudio(false);
-  const ctx = getAudioContext();
-  const s1 = SCALES.find(s => s.id === parseInt(document.getElementById("turnaround-s1").value)) || SCALES[0];
-  const s2 = SCALES.find(s => s.id === parseInt(document.getElementById("turnaround-s2").value)) || SCALES[4];
-  const octShift = highOctave ? 12 : 0;
-  const root = 60 + targetKey + octShift;
-  const step = 60 / tempoBpm * 0.5;
-  let t = ctx.currentTime + 0.05;
+  unlockAudio();
+  const beat = getBeatSec();
+  const now = audioCtx.currentTime + 0.05;
+  const iiRoot = 60 + ((targetTonic + 2) % 12);
+  const vRoot = 60 + getDominantRoot();
+  const iRoot = 60 + targetTonic;
 
-  // Bar 1-2: 4 notes from s1
-  s1.intervals.slice(0, 4).forEach((iv, i) => {
-    playNoteMidi(root + iv, t + i * step, step * 0.9, 0.23);
+  const scIdx = Number(document.getElementById("turnaroundScaleSelect").value) || 0;
+  const sc = SCALES[scIdx];
+  const scMidis = getScaleMidis(sc);
+
+  // Bar 1: ii7
+  playChord([iiRoot, iiRoot + 3, iiRoot + 7, iiRoot + 10], now, beat * 1.9, 0.08);
+  [0, 2, 3, 7].forEach((iv, k) => playTone(iiRoot + iv, now + k * (beat * 0.45), beat * 0.42, 0.15));
+
+  // Bar 2: V7alt + Convergent Scale
+  const b2 = now + beat * 2;
+  playChord(getDomChordMidis(), b2, beat * 1.9, 0.075);
+  const step = (beat * 1.9) / scMidis.length;
+  scMidis.forEach((m, k) => playTone(m, b2 + k * step, step * 0.9, 0.16));
+
+  // Bar 3: Imaj7
+  const b3 = now + beat * 4;
+  playChord(getTonicChordMidis(), b3, beat * 1.9, 0.095);
+  playTone(iRoot + 12, b3, beat * 1.6, 0.18);
+
+  // Bar 4: I6 settle
+  const b4 = now + beat * 6;
+  playChord([iRoot, iRoot + 4, iRoot + 7, iRoot + 9], b4, beat * 1.9, 0.085);
+
+  [0, 1, 2, 3].forEach(bar => {
+    setTimeout(() => {
+      document.querySelectorAll(".bar-box").forEach(el => el.classList.remove("active-bar"));
+      const el = document.getElementById("bar" + bar);
+      if (el) el.classList.add("active-bar");
+    }, bar * beat * 2000);
   });
-  t += 4 * step;
-
-  // Bar 3: 4 notes from s2
-  s2.intervals.slice(0, 4).forEach((iv, i) => {
-    playNoteMidi(root + iv + 12, t + i * step, step * 0.9, 0.24);
-  });
-  t += 4 * step + 0.05;
-
-  // Bar 4: Imaj9 resolution
-  playChordMidi([root, root + 4, root + 7, root + 11, root + 14], t, 1.2, 0.16);
-  document.getElementById("turnaround-readout").textContent =
-    `Line: [${formatScaleSpelling(s1)}] → [${formatScaleSpelling(s2)}] → ${NOTE_NAMES[targetKey]}maj9`;
+  setTimeout(() => {
+    document.querySelectorAll(".bar-box").forEach(el => el.classList.remove("active-bar"));
+  }, beat * 8200);
 }
 
-function playVoicing(type) {
-  unlockAudio(false);
-  const ctx = getAudioContext();
-  const octShift = highOctave ? 12 : 0;
-  const root = 60 + targetKey + octShift;
-  let domVoicing = [];
-  if (type === "us6") {
-    // V7(13, b9) -> Upper structure VI triad
-    domVoicing = [root + 7, root + 11, root + 17, root + 21, root + 25];
-  } else if (type === "usb5") {
-    // V7(#11, b9) -> Upper structure bV triad
-    domVoicing = [root + 7, root + 11, root + 17, root + 19, root + 23];
-  } else {
-    // V7alt (#9, b13) -> Upper structure III triad
-    domVoicing = [root + 7, root + 11, root + 17, root + 20, root + 24];
-  }
-  const tonic = [root, root + 4, root + 7, root + 11, root + 14];
-  playChordMidi(domVoicing, ctx.currentTime + 0.05, 0.95, 0.15);
-  playChordMidi(tonic, ctx.currentTime + 1.1, 1.25, 0.16);
+function playCadenzaChain(idxA, idxB) {
+  unlockAudio();
+  const beat = getBeatSec() * 0.42;
+  const now = audioCtx.currentTime + 0.05;
+  const mA = getScaleMidis(SCALES[idxA]);
+  const mB = getScaleMidis(SCALES[idxB]);
+
+  playChord(getDomChordMidis(), now, (mA.length + mB.length) * beat, 0.065);
+  mA.forEach((m, i) => playTone(m, now + i * beat, beat * 0.9, 0.16));
+  mB.forEach((m, i) => playTone(m, now + (mA.length + i) * beat, beat * 0.9, 0.17));
+
+  const res = now + (mA.length + mB.length) * beat + 0.06;
+  playChord(getTonicChordMidis(), res, beat * 3, 0.1);
 }
 
-function playCadenza() {
-  unlockAudio(false);
-  const ctx = getAudioContext();
-  const octShift = highOctave ? 12 : 0;
-  const root = 60 + targetKey + octShift;
-  const chainIds = [14, 10, 5]; // Whole-Tone -> Half-Whole Dim -> Super Locrian
-  let t = ctx.currentTime + 0.05;
-  const step = 0.15;
-
-  chainIds.forEach((id, idx) => {
-    const sc = SCALES.find(s => s.id === id);
-    sc.intervals.slice(0, 4).forEach((iv, i) => {
-      playNoteMidi(root + iv + idx * 4, t, step * 0.9, 0.23);
-      t += step;
-    });
-  });
-  playChordMidi([root, root + 4, root + 7, root + 11, root + 14], t + 0.06, 1.3, 0.16);
+function highlightVisualPitch(pc, delayMs, durMs) {
+  setTimeout(() => {
+    document.querySelectorAll(`[data-pc="${pc}"]`).forEach(el => el.classList.add("playing"));
+    setTimeout(() => {
+      document.querySelectorAll(`[data-pc="${pc}"]`).forEach(el => el.classList.remove("playing"));
+    }, durMs);
+  }, delayMs);
 }
 
-// UI Rendering
-function switchTab(idx) {
-  document.querySelectorAll(".chapter").forEach((el, i) => el.classList.toggle("active", i === idx));
-  document.querySelectorAll(".tab-btn").forEach((el, i) => el.classList.toggle("active", i === idx));
+function showChapter(id, btn) {
+  document.querySelectorAll(".chapter").forEach(c => c.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
 }
 
-function updateTempoLabel() {
-  tempoBpm = parseInt(document.getElementById("tempo-slider").value, 10);
-  document.getElementById("tempo-val").textContent = tempoBpm;
-}
+function updateKey() {
+  targetTonic = Number(document.getElementById("keySelect").value);
+  const tName = noteName(targetTonic);
+  const dName = noteName(getDominantRoot());
+  const iiName = noteName((targetTonic + 2) % 12);
 
-function toggleHighOctave() {
-  highOctave = !highOctave;
-  const btn = document.getElementById("octave-toggle");
-  btn.textContent = highOctave ? "+1 Oct Clarity: ON" : "+1 Oct Clarity: OFF";
-  btn.classList.toggle("btn-active", highOctave);
-}
+  document.getElementById("domName1").textContent = dName + "7alt";
+  document.getElementById("tonicName1").textContent = tName + " Major";
+  document.getElementById("cadencePlain").textContent = `${dName}7 \u2192 ${tName}maj7`;
+  document.getElementById("cadenceConv").textContent = `${dName}7(b9) \u2192 ${tName}maj7`;
 
-function changeKey() {
-  targetKey = parseInt(document.getElementById("key-select").value, 10);
-  document.querySelectorAll(".target-key-label").forEach(el => {
-    el.textContent = NOTE_NAMES[targetKey] + " Major";
-  });
-  refreshAllViews();
-}
+  document.getElementById("bar0Chord").textContent = iiName + "m7";
+  document.getElementById("bar1Chord").textContent = dName + "7alt";
+  document.getElementById("bar2Chord").textContent = tName + "maj7";
+  document.getElementById("bar3Chord").textContent = tName + "6";
 
-function selectScale(id) {
-  selectedScaleId = id;
-  refreshAllViews();
-}
+  document.querySelectorAll(".domRef").forEach(el => el.textContent = dName + "7");
+  document.querySelectorAll(".tonRef").forEach(el => el.textContent = tName + "maj7");
 
-function refreshAllViews() {
-  const sc = SCALES.find(s => s.id === selectedScaleId) || SCALES[0];
-  const spelling = formatScaleSpelling(sc);
-
-  // Update Circle detail
-  document.getElementById("circle-detail-badge").textContent = `Scale #${sc.id} • ${sc.family}`;
-  document.getElementById("circle-detail-title").textContent = `#${sc.id}: ${sc.name}`;
-  document.getElementById("circle-detail-notes").textContent = spelling;
-  document.getElementById("circle-detail-desc").textContent = sc.desc;
-
-  // Update Chapter 3 header
-  document.getElementById("active-scale-heading").textContent = `#${sc.id}: ${sc.name}`;
-  document.getElementById("active-scale-spelling").textContent = spelling;
+  document.getElementById("printKeyName").textContent = tName + " Major";
+  document.getElementById("printDomName").textContent = dName + "7alt";
 
   renderCircleSvg();
   renderScaleGrid();
-  renderPiano();
-  renderGuitarFretboard();
+  selectScale(selectedScaleIdx);
+  renderTurnaroundSelect();
+  renderRefTable();
 }
 
 function renderCircleSvg() {
-  const svg = document.getElementById("gravity-svg");
-  const cx = 230, cy = 230, rOuter = 185, rInner = 54;
-  let html = `
-    <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="#334155" stroke-dasharray="4 4" />
-    <circle cx="${cx}" cy="${cy}" r="120" fill="none" stroke="#1e293b" />
-  `;
+  const svg = document.getElementById("gravitySvg");
+  const cx = 210, cy = 210, rOuter = 172, rInner = 54;
+  const tName = noteName(targetTonic);
+  const dName = noteName(getDominantRoot());
+
+  let html = `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="#2c3648" stroke-dasharray="4 4" />`;
 
   SCALES.forEach((sc, idx) => {
     const angle = (idx / SCALES.length) * Math.PI * 2 - Math.PI / 2;
     const x = cx + rOuter * Math.cos(angle);
     const y = cy + rOuter * Math.sin(angle);
-    const isSel = sc.id === selectedScaleId;
-    html += `
-      <line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="${isSel ? '#f59e0b' : '#334155'}" stroke-width="${isSel ? 2.2 : 1}" opacity="${isSel ? 0.95 : 0.45}" />
-      <g class="orbit-node" onclick="selectScale(${sc.id}); playSelectedScale(true);">
-        <circle cx="${x}" cy="${y}" r="${isSel ? 17 : 14}" fill="${isSel ? '#f59e0b' : '#1e293b'}" stroke="${isSel ? '#fff' : '#64748b'}" stroke-width="1.5" />
-        <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="${isSel ? '#0f172a' : '#f8fafc'}">${sc.id}</text>
-      </g>
-    `;
+    const isSel = idx === selectedScaleIdx;
+    html += `<line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="${isSel ? '#f5b942' : '#263042'}" stroke-width="${isSel ? 2.2 : 1}" />`;
+    html += `<g style="cursor:pointer" onclick="selectScale(${idx}); playCurrentScale();">
+      <circle cx="${x}" cy="${y}" r="15" fill="${isSel ? '#f5b942' : '#1f2735'}" stroke="${isSel ? '#fff' : '#4da3ff'}" stroke-width="1.5" />
+      <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${isSel ? '#111' : '#e8edf5'}">${sc.id}</text>
+    </g>`;
   });
 
-  html += `
-    <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="#f59e0b" />
-    <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">${NOTE_NAMES[targetKey]} Maj</text>
-    <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">TONAL CORE</text>
-  `;
+  html += `<circle cx="${cx}" cy="${cy}" r="${rInner}" fill="#171d27" stroke="#f5b942" stroke-width="3" />`;
+  html += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="16" font-weight="800" fill="#f5b942">${tName} Maj</text>`;
+  html += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" fill="#98a4b8">via ${dName}7alt</text>`;
   svg.innerHTML = html;
 }
 
+function renderFamilyFilters() {
+  const families = ["All", ...new Set(SCALES.map(s => s.family))];
+  const container = document.getElementById("familyFilters");
+  container.innerHTML = families.map(f =>
+    `<button class="${activeFamily === f ? 'active' : ''}" onclick="setFamily('${f}')">${f}</button>`
+  ).join("");
+}
+
+function setFamily(fam) {
+  activeFamily = fam;
+  renderFamilyFilters();
+  renderScaleGrid();
+}
+
 function renderScaleGrid() {
-  const filter = document.getElementById("family-filter").value;
-  const grid = document.getElementById("scale-grid");
-  const filtered = filter === "ALL" ? SCALES : SCALES.filter(s => s.family === filter);
-  grid.innerHTML = filtered.map(sc => `
-    <div class="scale-card ${sc.id === selectedScaleId ? 'selected' : ''}" onclick="selectScale(${sc.id}); playSelectedScale(true);">
-      <div class="scale-num">SCALE #${sc.id}</div>
-      <div class="scale-name">${sc.name}</div>
-      <div class="scale-notes">${formatScaleSpelling(sc)}</div>
-      <div class="scale-family">${sc.family}</div>
-    </div>
-  `).join("");
+  const dom = getDominantRoot();
+  const grid = document.getElementById("scaleGrid");
+  const filtered = activeFamily === "All" ? SCALES : SCALES.filter(s => s.family === activeFamily);
+
+  grid.innerHTML = filtered.map(sc => {
+    const idx = sc.id - 1;
+    const notes = sc.intervals.map(iv => noteName(dom + iv)).join(" - ");
+    return `<div class="scale-item ${idx === selectedScaleIdx ? 'selected' : ''}" onclick="selectScale(${idx})">
+      <div class="num">Scale #${sc.id}</div>
+      <div class="title">${sc.name}</div>
+      <div class="fam">${sc.family} &bull; ${notes}</div>
+    </div>`;
+  }).join("");
+}
+
+function selectScale(idx) {
+  selectedScaleIdx = idx;
+  const sc = SCALES[idx];
+  const dom = getDominantRoot();
+  const dName = noteName(dom);
+  const notes = sc.intervals.map(iv => noteName(dom + iv)).join(" - ");
+
+  document.getElementById("circleScaleBadge").textContent = `Scale #${sc.id}`;
+  document.getElementById("circleFamilyBadge").textContent = sc.family;
+  document.getElementById("circleScaleTitle").textContent = sc.name;
+  document.getElementById("circleScaleDesc").textContent = sc.desc;
+  document.getElementById("circleDomLabel").textContent = `${dName}7alt \u2192 ${noteName(targetTonic)}maj7`;
+  document.getElementById("circleNotesLabel").textContent = notes;
+  document.getElementById("circleDegreesLabel").textContent = sc.degs;
+
+  document.getElementById("expBadge").textContent = `Scale #${sc.id}`;
+  document.getElementById("expTitle").textContent = sc.name;
+  document.getElementById("expMeta").textContent = `${sc.family} | Over ${dName}7: ${notes} (${sc.degs})`;
+
+  renderCircleSvg();
+  renderScaleGrid();
+  renderPiano();
+  renderFretboard();
 }
 
 function renderPiano() {
-  const kb = document.getElementById("piano-kb");
-  const sc = SCALES.find(s => s.id === selectedScaleId) || SCALES[0];
-  const activePCs = new Set(getTransposedScaleNotes(sc));
-
-  // Two octaves: MIDI 60 (C4) to 83 (B5)
-  const whiteNotes = [];
-  const blackNotes = [];
-  for (let m = 60; m <= 83; m++) {
-    const pc = m % 12;
-    const isBlack = [1, 3, 6, 8, 10].includes(pc);
-    if (!isBlack) whiteNotes.push(m);
-    else blackNotes.push(m);
-  }
+  const board = document.getElementById("pianoBoard");
+  const sc = SCALES[selectedScaleIdx];
+  const dom = getDominantRoot();
+  const scalePcs = new Set(sc.intervals.map(iv => (dom + iv) % 12));
+  const blackSet = new Set([1, 3, 6, 8, 10]);
 
   let html = "";
-  whiteNotes.forEach((m, idx) => {
+  for (let m = 60; m <= 83; m++) {
     const pc = m % 12;
-    const active = activePCs.has(pc);
-    html += `<div class="white-key ${active ? 'active' : ''}" data-pc="${pc}" onclick="playSingleKey(${m})">${NOTE_NAMES[pc]}</div>`;
-  });
-
-  // Position black keys cleanly across 14 white keys
-  const whiteIndexMap = { 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 };
-  blackNotes.forEach(m => {
-    const pc = m % 12;
-    const octOffset = m >= 72 ? 7 : 0;
-    const leftWhiteIdx = whiteIndexMap[pc] + octOffset;
-    const leftPercent = ((leftWhiteIdx + 0.68) / 14) * 100;
-    const active = activePCs.has(pc);
-    html += `<div class="black-key ${active ? 'active' : ''}" data-pc="${pc}" style="left:${leftPercent}%;" onclick="event.stopPropagation(); playSingleKey(${m})">${NOTE_NAMES[pc]}</div>`;
-  });
-
-  kb.innerHTML = html;
+    const isBlack = blackSet.has(pc);
+    const isTonic = pc === targetTonic;
+    const inScale = scalePcs.has(pc);
+    const cls = `${isBlack ? 'key-black' : 'key-white'} ${inScale ? 'in-scale' : ''} ${isTonic ? 'is-tonic' : ''}`;
+    html += `<div class="${cls}" data-pc="${pc}" onclick="playTone(${m}, audioCtx ? audioCtx.currentTime : 0, 0.45, 0.18)">${noteName(pc)}</div>`;
+  }
+  board.innerHTML = html;
 }
 
-function playSingleKey(midi) {
-  unlockAudio(false);
-  const ctx = getAudioContext();
-  const octShift = highOctave ? 12 : 0;
-  playNoteMidi(midi + octShift, ctx.currentTime, 0.45, 0.25);
-  highlightPitchClass(midi % 12, 350);
-}
+function renderFretboard() {
+  const table = document.getElementById("fretboardTable");
+  const tuningType = document.getElementById("tuningSelect").value;
+  const posRange = document.getElementById("posSelect").value.split("-").map(Number);
+  const [minFret, maxFret] = posRange;
 
-function renderGuitarFretboard() {
-  const fb = document.getElementById("guitar-fb");
-  const nums = document.getElementById("guitar-fret-nums");
-  const sc = SCALES.find(s => s.id === selectedScaleId) || SCALES[0];
-  const activePCs = new Set(getTransposedScaleNotes(sc));
+  const tunings = {
+    standard: [64, 59, 55, 50, 45, 40], // high E to low E
+    dropd: [64, 59, 55, 50, 45, 38],
+    fourths: [65, 60, 55, 50, 45, 40]
+  };
+  const strings = tunings[tuningType];
 
-  // Top string (high E = 64) down to low E (40)
-  const strings = [
-    { name: "e", midi: 64 },
-    { name: "B", midi: 59 },
-    { name: "G", midi: 55 },
-    { name: "D", midi: 50 },
-    { name: "A", midi: 45 },
-    { name: "E", midi: 40 }
-  ];
+  const sc = SCALES[selectedScaleIdx];
+  const dom = getDominantRoot();
+  const scalePcs = new Set(sc.intervals.map(iv => (dom + iv) % 12));
 
-  fb.innerHTML = strings.map(st => {
-    let cells = `<div class="fb-string-name">${st.name}</div>`;
-    for (let fret = 0; fret <= 12; fret++) {
-      const m = st.midi + fret;
-      const pc = m % 12;
-      const inScale = activePCs.has(pc);
-      const isRoot = pc === targetKey;
-      cells += `<div class="fb-cell ${fret === 0 ? 'nut' : ''}">`;
-      if (inScale) {
-        cells += `<div class="fb-dot ${isRoot ? 'root-note' : 'scale-note'}" data-pc="${pc}" onclick="playSingleKey(${m + 12})">${NOTE_NAMES[pc]}</div>`;
-      }
-      cells += `</div>`;
+  let header = "<tr><th>String</th>";
+  for (let f = minFret; f <= maxFret; f++) {
+    header += `<th>${f === 0 ? 'Open' : f}</th>`;
+  }
+  header += "</tr>";
+
+  let rows = strings.map(openMidi => {
+    let row = `<tr><td style="border-bottom:none; border-right:none; font-weight:700; color:var(--muted);">${noteName(openMidi % 12)}</td>`;
+    for (let f = minFret; f <= maxFret; f++) {
+      const midi = openMidi + f;
+      const pc = midi % 12;
+      const isTonic = pc === targetTonic;
+      const inScale = scalePcs.has(pc);
+      const cls = `fret-dot ${inScale ? 'in-scale' : ''} ${isTonic ? 'is-tonic' : ''}`;
+      row += `<td class="${f === 0 ? 'nut' : ''}">
+        <span class="${cls}" data-pc="${pc}" onclick="playTone(${midi}, audioCtx ? audioCtx.currentTime : 0, 0.45, 0.18)">${noteName(pc)}</span>
+      </td>`;
     }
-    return `<div class="fb-row">${cells}</div>`;
+    row += "</tr>";
+    return row;
   }).join("");
 
-  let numHtml = `<div></div>`;
-  for (let f = 0; f <= 12; f++) {
-    numHtml += `<div>${f === 0 ? 'Open' : f}</div>`;
-  }
-  nums.innerHTML = numHtml;
+  table.innerHTML = header + rows;
 }
 
-function highlightPitchClass(pc, ms) {
-  const targets = document.querySelectorAll(`[data-pc="${pc}"]`);
-  targets.forEach(el => el.classList.add("playing"));
-  setTimeout(() => {
-    targets.forEach(el => el.classList.remove("playing"));
-  }, ms);
+function renderTurnaroundSelect() {
+  const sel = document.getElementById("turnaroundScaleSelect");
+  const prev = sel.value || "0";
+  sel.innerHTML = SCALES.map((sc, idx) =>
+    `<option value="${idx}">Scale #${sc.id}: ${sc.name}</option>`
+  ).join("");
+  sel.value = prev;
+  sel.onchange = () => {
+    const idx = Number(sel.value);
+    document.getElementById("bar1ScaleLabel").textContent = `Scale #${SCALES[idx].id}`;
+  };
+  document.getElementById("bar1ScaleLabel").textContent = `Scale #${SCALES[Number(sel.value)].id}`;
 }
 
-function populateTurnaroundSelects() {
-  const s1 = document.getElementById("turnaround-s1");
-  const s2 = document.getElementById("turnaround-s2");
-  const opts = SCALES.map(sc => `<option value="${sc.id}">#${sc.id}: ${sc.name}</option>`).join("");
-  s1.innerHTML = opts;
-  s2.innerHTML = opts;
-  s1.value = "9"; // Dorian b2
-  s2.value = "5"; // Super Locrian
+function renderRefTable() {
+  const dom = getDominantRoot();
+  const tbody = document.getElementById("refTableBody");
+  tbody.innerHTML = SCALES.map(sc => {
+    const notes = sc.intervals.map(iv => noteName(dom + iv)).join(" - ");
+    return `<tr>
+      <td><strong>${sc.id}</strong></td>
+      <td>${sc.name}</td>
+      <td>${sc.family}</td>
+      <td>${sc.degs}</td>
+      <td><strong>${notes}</strong></td>
+    </tr>`;
+  }).join("");
 }
 
-populateTurnaroundSelects();
-refreshAllViews();
+renderFamilyFilters();
+updateKey();
 </script>
 </body>
 </html>
