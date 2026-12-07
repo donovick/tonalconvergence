@@ -6,55 +6,62 @@
 <title>A System of Tonal Convergence — Ted Dunbar (Interactive Edition)</title>
 <style>
   :root {
-    --bg: #0f131a;
-    --surface: #171d27;
-    --surface-2: #1f2735;
-    --border: #2c3648;
-    --text: #e8edf5;
-    --muted: #98a4b8;
-    --accent: #4da3ff;
-    --accent-soft: rgba(77, 163, 255, 0.16);
-    --gold: #f5b942;
-    --gold-soft: rgba(245, 185, 66, 0.18);
-    --green: #38c982;
-    --radius: 12px;
+    --bg: #0b0e14;
+    --surface: #141a24;
+    --surface-2: #1c2433;
+    --surface-3: #243044;
+    --border: #2e3a4f;
+    --border-soft: #3a4a63;
+    --text: #eef2f8;
+    --muted: #8b9bb4;
+    --accent: #5eb0ff;
+    --accent-soft: rgba(94, 176, 255, 0.14);
+    --gold: #f0b429;
+    --gold-soft: rgba(240, 180, 41, 0.16);
+    --green: #3dd68c;
+    --green-soft: rgba(61, 214, 140, 0.15);
+    --radius: 14px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.35);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.55;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(94,176,255,0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(240,180,41,0.04), transparent);
   }
   header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(15, 19, 26, 0.94);
-    backdrop-filter: blur(10px);
+    background: rgba(11, 14, 20, 0.88);
+    backdrop-filter: blur(16px) saturate(1.2);
     border-bottom: 1px solid var(--border);
-    padding: 12px 20px;
+    padding: 10px 18px;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
     justify-content: space-between;
   }
   .brand h1 {
     margin: 0;
-    font-size: 1.08rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
   }
   .brand span {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--muted);
   }
   .controls-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
   }
   .control-pill {
@@ -63,54 +70,69 @@
     gap: 6px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 0.85rem;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 0.82rem;
     color: var(--text);
   }
+  .control-pill label { white-space: nowrap; }
   select, input[type="range"] {
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 7px;
     padding: 4px 8px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
+  }
+  input[type="range"] {
+    width: 90px;
+    accent-color: var(--accent);
+    height: 4px;
   }
   button {
     background: var(--surface-2);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 9px;
     padding: 7px 12px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all 0.18s ease;
   }
-  button:hover { border-color: var(--accent); background: #263142; }
-  button.primary {
-    background: var(--accent);
-    color: #08111e;
+  button:hover {
     border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  button.primary {
+    background: linear-gradient(135deg, #5eb0ff, #3d8fe0);
+    color: #061018;
+    border-color: transparent;
+    box-shadow: 0 2px 12px rgba(94,176,255,0.25);
   }
   button.primary:hover { filter: brightness(1.08); }
   button.gold-btn {
-    background: var(--gold);
-    color: #1c1302;
-    border-color: var(--gold);
+    background: linear-gradient(135deg, #f0b429, #d99a12);
+    color: #1a1200;
+    border-color: transparent;
   }
   button.active {
     background: var(--accent-soft);
     border-color: var(--accent);
     color: var(--accent);
   }
+  button.swing-on {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
   .layout {
-    max-width: 1220px;
+    max-width: 1240px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 20px;
-    padding: 20px;
+    grid-template-columns: 230px 1fr;
+    gap: 18px;
+    padding: 18px;
   }
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
@@ -119,29 +141,31 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 14px;
+    padding: 12px;
     height: fit-content;
     position: sticky;
-    top: 76px;
+    top: 70px;
+    box-shadow: var(--shadow);
   }
   @media (max-width: 860px) {
     nav.toc { position: static; }
   }
   nav.toc h2 {
-    margin: 0 0 10px 0;
-    font-size: 0.8rem;
+    margin: 0 0 8px 0;
+    font-size: 0.72rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--muted);
   }
   .nav-btn {
     width: 100%;
     text-align: left;
-    margin-bottom: 6px;
-    padding: 9px 12px;
+    margin-bottom: 5px;
+    padding: 9px 11px;
     background: transparent;
     border: 1px solid transparent;
     color: var(--muted);
+    border-radius: 8px;
   }
   .nav-btn.active {
     background: var(--accent-soft);
@@ -151,7 +175,7 @@
   main {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
   }
   .chapter { display: none; }
   .chapter.active { display: block; }
@@ -159,28 +183,30 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 18px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
   }
   .card h2 {
     margin-top: 0;
-    font-size: 1.35rem;
+    font-size: 1.28rem;
     color: #fff;
+    letter-spacing: -0.02em;
   }
   .card h3 {
     margin-top: 0;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     color: var(--accent);
   }
   .badge {
     display: inline-block;
-    padding: 3px 8px;
+    padding: 3px 9px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     background: var(--accent-soft);
     color: var(--accent);
-    margin-right: 6px;
+    margin-right: 5px;
   }
   .badge.gold {
     background: var(--gold-soft);
@@ -189,7 +215,7 @@
   .grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 14px;
   }
   @media (max-width: 720px) {
     .grid-2 { grid-template-columns: 1fr; }
@@ -200,149 +226,152 @@
     align-items: center;
     background: var(--surface-2);
     border-radius: var(--radius);
-    padding: 14px;
+    padding: 12px;
     border: 1px solid var(--border);
   }
   svg#gravitySvg {
     width: 100%;
-    max-width: 440px;
+    max-width: 420px;
     height: auto;
   }
   .scale-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 10px;
-    max-height: 360px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 9px;
+    max-height: 340px;
     overflow-y: auto;
     padding-right: 4px;
   }
   .scale-item {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 10px;
     padding: 10px 12px;
     cursor: pointer;
-    transition: all 0.14s ease;
+    transition: all 0.15s ease;
   }
-  .scale-item:hover { border-color: var(--accent); }
+  .scale-item:hover { border-color: var(--accent); transform: translateY(-1px); }
   .scale-item.selected {
     border-color: var(--gold);
-    background: rgba(245, 185, 66, 0.1);
+    background: rgba(240, 180, 41, 0.1);
+    box-shadow: 0 0 0 1px var(--gold-soft);
   }
   .scale-item .num {
     font-weight: 800;
     color: var(--gold);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
   }
   .scale-item .title {
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     margin: 2px 0;
   }
   .scale-item .fam {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     color: var(--muted);
   }
   .piano {
     display: flex;
     position: relative;
-    height: 124px;
+    height: 120px;
     user-select: none;
-    margin: 12px 0;
-    background: #0b0e14;
+    margin: 10px 0;
+    background: #080b10;
     padding: 6px;
-    border-radius: 8px;
+    border-radius: 10px;
     border: 1px solid var(--border);
     overflow-x: auto;
   }
   .key-white {
     flex: 1;
-    min-width: 28px;
-    background: #eef2f7;
-    color: #111;
-    border: 1px solid #9aa5b4;
+    min-width: 26px;
+    background: linear-gradient(180deg, #f4f7fb 0%, #dce3ec 100%);
+    color: #1a1f28;
+    border: 1px solid #9aa8ba;
     border-radius: 0 0 5px 5px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
-    padding-bottom: 6px;
-    font-size: 0.7rem;
+    padding-bottom: 5px;
+    font-size: 0.65rem;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.08s;
   }
-  .key-white.in-scale { background: #8ec5ff; }
-  .key-white.is-tonic { background: #f5b942; }
-  .key-white.playing { background: #38c982 !important; transform: translateY(2px); }
+  .key-white.in-scale { background: linear-gradient(180deg, #a8d4ff 0%, #6eb0f0 100%); }
+  .key-white.is-tonic { background: linear-gradient(180deg, #f8d06b 0%, #e0a820 100%); }
+  .key-white.playing { background: linear-gradient(180deg, #5eebb0 0%, #2bc77a 100%) !important; transform: translateY(2px); }
   .key-black {
-    width: 20px;
-    height: 72px;
-    background: #1a202c;
-    color: #e2e8f0;
+    width: 18px;
+    height: 68px;
+    background: linear-gradient(180deg, #2a3344 0%, #12161e 100%);
+    color: #c8d2e0;
     border: 1px solid #000;
     border-radius: 0 0 4px 4px;
-    margin-left: -10px;
-    margin-right: -10px;
+    margin-left: -9px;
+    margin-right: -9px;
     z-index: 2;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
-    padding-bottom: 5px;
-    font-size: 0.62rem;
+    padding-bottom: 4px;
+    font-size: 0.58rem;
     cursor: pointer;
   }
-  .key-black.in-scale { background: #2b6cb0; color: #fff; }
-  .key-black.is-tonic { background: #d69e2e; color: #111; }
-  .key-black.playing { background: #38c982 !important; color: #08111e; }
+  .key-black.in-scale { background: linear-gradient(180deg, #3a6ea8 0%, #1e4a78 100%); color: #fff; }
+  .key-black.is-tonic { background: linear-gradient(180deg, #c99220 0%, #8a6510 100%); color: #111; }
+  .key-black.playing { background: linear-gradient(180deg, #3dd68c 0%, #1a9a58 100%) !important; color: #06140d; }
 
   .fretboard-wrap {
     overflow-x: auto;
-    background: #141922;
+    background: #0e1219;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px;
-    margin-top: 10px;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 8px;
   }
   table.fretboard {
     border-collapse: collapse;
     width: 100%;
-    min-width: 640px;
+    min-width: 620px;
   }
   table.fretboard th {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--muted);
-    padding-bottom: 6px;
+    padding-bottom: 5px;
     text-align: center;
   }
   table.fretboard td {
-    border-right: 2px solid #4a5568;
-    border-bottom: 1px solid #718096;
-    height: 28px;
+    border-right: 2px solid #3d4a5e;
+    border-bottom: 1px solid #4a5a70;
+    height: 26px;
     text-align: center;
     position: relative;
     padding: 2px;
   }
   table.fretboard td.nut {
-    border-right: 4px solid #cbd5e0;
-    width: 38px;
+    border-right: 4px solid #a0aec0;
+    width: 36px;
   }
   .fret-dot {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 22px;
+    width: 22px;
+    height: 20px;
     border-radius: 999px;
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     font-weight: 700;
     cursor: pointer;
-    background: #232b3a;
+    background: #1a2230;
     color: var(--muted);
+    transition: transform 0.1s, background 0.1s;
   }
   .fret-dot.in-scale {
     background: var(--accent);
-    color: #08111e;
+    color: #061018;
   }
   .fret-dot.is-tonic {
     background: var(--gold);
@@ -351,13 +380,13 @@
   .fret-dot.playing {
     background: var(--green) !important;
     color: #06140d;
-    transform: scale(1.12);
+    transform: scale(1.15);
   }
   .turnaround-bars {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin: 14px 0;
+    gap: 9px;
+    margin: 12px 0;
   }
   @media (max-width: 680px) {
     .turnaround-bars { grid-template-columns: 1fr 1fr; }
@@ -365,45 +394,64 @@
   .bar-box {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
+    border-radius: 11px;
+    padding: 11px;
     text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
   .bar-box.active-bar {
     border-color: var(--gold);
     box-shadow: 0 0 0 2px var(--gold-soft);
   }
   .bar-box .chord-label {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 800;
     color: #fff;
   }
   .bar-box .func-label {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     color: var(--muted);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
   table.ref-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
   }
   table.ref-table th, table.ref-table td {
     border: 1px solid var(--border);
-    padding: 8px 10px;
+    padding: 7px 9px;
     text-align: left;
   }
   table.ref-table th {
     background: var(--surface-2);
     color: var(--accent);
   }
+  .audio-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .audio-panel .label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-right: 2px;
+  }
   @media print {
-    header, nav.toc, .no-print { display: none !important; }
+    header, nav.toc, .no-print, .audio-panel { display: none !important; }
     body { background: #fff; color: #000; }
     .layout { display: block; padding: 0; }
     .chapter { display: none !important; }
     #chap5 { display: block !important; }
-    .card { border: none; padding: 0; background: #fff; color: #000; }
+    .card { border: none; padding: 0; background: #fff; color: #000; box-shadow: none; }
     table.ref-table th, table.ref-table td { border: 1px solid #333; color: #000; }
   }
 </style>
@@ -418,9 +466,9 @@
   <div class="controls-bar">
     <button id="unlockAudioBtn" class="gold-btn" onclick="unlockAudio()">Enable Sound</button>
     <div class="control-pill">
-      <label for="keySelect"><strong>Target Tonic:</strong></label>
+      <label for="keySelect"><strong>Tonic:</strong></label>
       <select id="keySelect" onchange="updateKey()">
-        <option value="5" selected>F Major (Original Key)</option>
+        <option value="5" selected>F Major</option>
         <option value="0">C Major</option>
         <option value="7">G Major</option>
         <option value="2">D Major</option>
@@ -433,7 +481,7 @@
       </select>
     </div>
     <div class="control-pill">
-      <label for="tempoSlider"><strong>Tempo:</strong> <span id="tempoVal">116</span> BPM</label>
+      <label for="tempoSlider"><strong>Tempo:</strong> <span id="tempoVal">116</span></label>
       <input id="tempoSlider" type="range" min="60" max="180" value="116" oninput="document.getElementById('tempoVal').textContent=this.value" />
     </div>
   </div>
@@ -450,6 +498,31 @@
   </nav>
 
   <main>
+    <!-- Shared audio controls -->
+    <div class="audio-panel no-print">
+      <span class="label">Sound</span>
+      <select id="synthSelect" title="Lead synth voice">
+        <option value="warm">Warm Lead</option>
+        <option value="epiano">Electric Piano</option>
+        <option value="soft">Soft Keys</option>
+        <option value="bright">Bright Lead</option>
+        <option value="brass">Soft Brass</option>
+      </select>
+      <button id="swingBtn" onclick="toggleSwing()" title="Toggle swing feel">Swing Off</button>
+      <div class="control-pill">
+        <label>Bass</label>
+        <input type="range" id="bassVol" min="0" max="100" value="55" title="Bass volume" />
+      </div>
+      <div class="control-pill">
+        <label>Hats</label>
+        <input type="range" id="hatVol" min="0" max="100" value="40" title="Hi-hat volume" />
+      </div>
+      <div class="control-pill">
+        <label>FX</label>
+        <input type="range" id="fxAmt" min="0" max="100" value="35" title="Reverb / space" />
+      </div>
+    </div>
+
     <!-- CHAPTER 1 -->
     <section id="chap1" class="chapter active">
       <div class="card">
@@ -462,7 +535,7 @@
           Lydian Chromatic Concept with kinetic bebop and post-bop voice leading.
         </p>
         <div class="grid-2">
-          <div class="card" style="margin:0; background:var(--surface-2);">
+          <div class="card" style="margin:0; background:var(--surface-2); box-shadow:none;">
             <h3>Tonal Gravity &amp; Convergence</h3>
             <p>
               The moment a song establishes a home key center, it generates a <strong>Tonal Gravity Law</strong>.
@@ -471,7 +544,7 @@
               its voice-leading vectors pull straight back to the tonic (<strong id="tonicName1">F Major</strong>).
             </p>
           </div>
-          <div class="card" style="margin:0; background:var(--surface-2);">
+          <div class="card" style="margin:0; background:var(--surface-2); box-shadow:none;">
             <h3>Proportional Balance</h3>
             <p>
               Outside playing fails when tension and release are out of proportion. Dunbar instructs improvisers
@@ -486,7 +559,7 @@
         <h3>Audition: Standard Diatonic vs. Convergent Resolution</h3>
         <p>
           Compare a standard dominant resolution (<strong id="cadencePlain">C7 &rarr; Fmaj7</strong>) against
-          Dunbar Scale #1 (<strong id="cadenceConv">C7(b9) &rarr; Fmaj7</strong>) voiced in a clear treble register.
+          Dunbar Scale #1 (<strong id="cadenceConv">C7(b9) &rarr; Fmaj7</strong>) with bass and hats underneath.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button onclick="playDiatonicDemo()">Play Standard V7 &rarr; I</button>
@@ -508,7 +581,7 @@
             <svg id="gravitySvg" viewBox="0 0 420 420"></svg>
             <small style="color:var(--muted); margin-top:6px;">Click any outer scale node (1–24) to audition</small>
           </div>
-          <div class="card" style="margin:0; background:var(--surface-2);">
+          <div class="card" style="margin:0; background:var(--surface-2); box-shadow:none;">
             <span class="badge gold" id="circleScaleBadge">Scale #1</span>
             <span class="badge" id="circleFamilyBadge">Major / Pentatonic Subset</span>
             <h3 id="circleScaleTitle" style="margin-top:8px;">Bb Pentatonic / Fsus2 Subset</h3>
@@ -532,16 +605,16 @@
           Filter by Dunbar’s six parent sound families, select any scale, and click individual keys or frets to hear each tone.
         </p>
 
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;" id="familyFilters"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px;" id="familyFilters"></div>
 
         <div class="scale-grid" id="scaleGrid"></div>
 
-        <div class="card" style="margin-top:16px; background:var(--surface-2);">
+        <div class="card" style="margin-top:14px; background:var(--surface-2); box-shadow:none;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
             <div>
               <span class="badge gold" id="expBadge">Scale #1</span>
-              <strong id="expTitle" style="font-size:1.1rem;"></strong>
-              <div style="font-size:0.85rem; color:var(--muted);" id="expMeta"></div>
+              <strong id="expTitle" style="font-size:1.05rem;"></strong>
+              <div style="font-size:0.82rem; color:var(--muted);" id="expMeta"></div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button onclick="playScaleOnly()">Play Scale Only</button>
@@ -549,22 +622,22 @@
             </div>
           </div>
 
-          <h4 style="margin:14px 0 4px 0; font-size:0.88rem; color:var(--muted);">2-Octave Piano Keyboard (Gold = Target Tonic, Blue = Convergent Scale)</h4>
+          <h4 style="margin:12px 0 4px 0; font-size:0.84rem; color:var(--muted);">2-Octave Piano (Gold = Tonic, Blue = Scale)</h4>
           <div class="piano" id="pianoBoard"></div>
 
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:14px;">
-            <h4 style="margin:0; font-size:0.88rem; color:var(--muted);">Guitar Fretboard Visualizer</h4>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:12px;">
+            <h4 style="margin:0; font-size:0.84rem; color:var(--muted);">Guitar Fretboard</h4>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <select id="tuningSelect" onchange="renderFretboard()">
-                <option value="standard" selected>Standard Tuning (E A D G B E)</option>
-                <option value="dropd">Drop D Tuning (D A D G B E)</option>
+                <option value="standard" selected>Standard (E A D G B E)</option>
+                <option value="dropd">Drop D (D A D G B E)</option>
                 <option value="fourths">All Fourths (E A D G C F)</option>
               </select>
               <select id="posSelect" onchange="renderFretboard()">
-                <option value="0-12" selected>Full Neck (Frets 0–12)</option>
-                <option value="0-4">Open / Pos I (Frets 0–4)</option>
-                <option value="4-8">Mid Neck / Pos V (Frets 4–8)</option>
-                <option value="7-12">Upper Neck / Pos VIII (Frets 7–12)</option>
+                <option value="0-12" selected>Full Neck (0–12)</option>
+                <option value="0-4">Open / Pos I</option>
+                <option value="4-8">Mid / Pos V</option>
+                <option value="7-12">Upper / Pos VIII</option>
               </select>
             </div>
           </div>
@@ -587,29 +660,29 @@
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px;">
           <label for="turnaroundScaleSelect"><strong>Bar 2 Dominant Scale:</strong></label>
           <select id="turnaroundScaleSelect"></select>
-          <button class="primary" onclick="playTurnaround()">Play 4-Bar ii&ndash;V&ndash;I Progression</button>
+          <button class="primary" onclick="playTurnaround()">Play 4-Bar ii&ndash;V&ndash;I</button>
         </div>
 
         <div class="turnaround-bars">
           <div class="bar-box" id="bar0">
             <div class="chord-label" id="bar0Chord">Gm7</div>
             <div class="func-label">Bar 1: Subdominant (ii7)</div>
-            <div style="font-size:0.8rem; color:var(--accent);">Dorian Setup</div>
+            <div style="font-size:0.78rem; color:var(--accent);">Dorian Setup</div>
           </div>
           <div class="bar-box" id="bar1">
             <div class="chord-label" id="bar1Chord">C7alt</div>
             <div class="func-label">Bar 2: Convergent Dominant (V7)</div>
-            <div style="font-size:0.8rem; color:var(--gold);" id="bar1ScaleLabel">Scale #1</div>
+            <div style="font-size:0.78rem; color:var(--gold);" id="bar1ScaleLabel">Scale #1</div>
           </div>
           <div class="bar-box" id="bar2">
             <div class="chord-label" id="bar2Chord">Fmaj7</div>
             <div class="func-label">Bar 3: Tonic Arrival (Imaj7)</div>
-            <div style="font-size:0.8rem; color:var(--green);">Gravity Release</div>
+            <div style="font-size:0.78rem; color:var(--green);">Gravity Release</div>
           </div>
           <div class="bar-box" id="bar3">
             <div class="chord-label" id="bar3Chord">F6 / Am7</div>
             <div class="func-label">Bar 4: Harmonic Settle</div>
-            <div style="font-size:0.8rem; color:var(--muted);">Consonant Landing</div>
+            <div style="font-size:0.78rem; color:var(--muted);">Consonant Landing</div>
           </div>
         </div>
       </div>
@@ -621,12 +694,12 @@
           back-to-back over a sustained dominant pedal before landing on the tonic.
         </p>
         <div class="grid-2">
-          <div class="card" style="margin:0; background:var(--surface-2);">
+          <div class="card" style="margin:0; background:var(--surface-2); box-shadow:none;">
             <h3>Cadenza Chain A: Symmetrical &rarr; Altered</h3>
             <p>Chains <strong>Scale #11 (Half-Whole Diminished)</strong> into <strong>Scale #6 (Super Locrian)</strong> over <strong class="domRef">C7</strong>, resolving to <strong class="tonRef">Fmaj7</strong>.</p>
             <button class="primary" onclick="playCadenzaChain(10, 5)">Play Cadenza Chain A</button>
           </div>
-          <div class="card" style="margin:0; background:var(--surface-2);">
+          <div class="card" style="margin:0; background:var(--surface-2); box-shadow:none;">
             <h3>Cadenza Chain B: Whole-Tone &rarr; Dunbar Blues</h3>
             <p>Chains <strong>Scale #15 (Whole-Tone)</strong> into <strong>Scale #22 (Dunbar Hybrid Blues)</strong> over <strong class="domRef">C7</strong>, resolving to <strong class="tonRef">Fmaj7</strong>.</p>
             <button class="primary" onclick="playCadenzaChain(14, 21)">Play Cadenza Chain B</button>
@@ -646,7 +719,7 @@
           <button class="primary no-print" onclick="window.print()">Print / Save Reference Sheet</button>
         </div>
 
-        <div style="overflow-x:auto; margin-top:16px;">
+        <div style="overflow-x:auto; margin-top:14px;">
           <table class="ref-table">
             <thead>
               <tr>
@@ -668,7 +741,6 @@
 <script>
 const NOTE_NAMES_FLAT = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
 
-// Intervals are semitones above the Dominant (V7) root (0 = V7 root, 5 = Target Tonic I)
 const SCALES = [
   { id: 1, name: "Dunbar Scale #1 (b9 Sus Pentatonic)", family: "Major Modes", intervals: [0, 1, 5, 7, 10], degs: "1, b9, 11, 5, b7", desc: "Omits the 3rd of V7 while spotlighting the b9 and target tonic for a suspended pull." },
   { id: 2, name: "Phrygian Dominant (5th Mode Harm. Minor)", family: "Major Modes", intervals: [0, 1, 4, 5, 7, 8, 10], degs: "1, b9, 3, 11, 5, b13, b7", desc: "Classic Spanish/bebop dominant sound containing both the b9 and b13." },
@@ -696,28 +768,50 @@ const SCALES = [
   { id: 24, name: "Dominant Pentatonic Blues", family: "Dunbar Blues", intervals: [0, 3, 4, 7, 10], degs: "1, #9, 3, 5, b7", desc: "Punchy blues-inflected dominant cell bridging outside lines back to the groove." }
 ];
 
-let targetTonic = 5; // F (5 semitones above C)
+let targetTonic = 5;
 let selectedScaleIdx = 0;
 let activeFamily = "All";
 let audioCtx = null;
+let masterGain = null;
+let reverbNode = null;
+let dryGain = null;
+let wetGain = null;
+let swingOn = false;
 
-function getDominantRoot() {
-  return (targetTonic + 7) % 12;
-}
-
-function noteName(pc) {
-  return NOTE_NAMES_FLAT[((pc % 12) + 12) % 12];
-}
-
+// ---------- Audio engine ----------
 function unlockAudio() {
   if (!audioCtx) {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new AudioContext();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.85;
+    masterGain.connect(audioCtx.destination);
+
+    // Simple feedback delay as "space" / reverb substitute
+    const delay = audioCtx.createDelay(1.0);
+    delay.delayTime.value = 0.22;
+    const feedback = audioCtx.createGain();
+    feedback.gain.value = 0.28;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 3200;
+
+    dryGain = audioCtx.createGain();
+    wetGain = audioCtx.createGain();
+    dryGain.gain.value = 0.78;
+    wetGain.gain.value = 0.22;
+
+    dryGain.connect(masterGain);
+    delay.connect(feedback);
+    feedback.connect(filter);
+    filter.connect(delay);
+    delay.connect(wetGain);
+    wetGain.connect(masterGain);
+
+    reverbNode = { delay, feedback, filter };
   }
-  if (audioCtx.state === "suspended") {
-    audioCtx.resume();
-  }
-  // Play brief silent buffer to unlock iOS Safari Web Audio
+  if (audioCtx.state === "suspended") audioCtx.resume();
+
   const buffer = audioCtx.createBuffer(1, 1, 22050);
   const source = audioCtx.createBufferSource();
   source.buffer = buffer;
@@ -728,6 +822,7 @@ function unlockAudio() {
   btn.textContent = "Sound Ready";
   btn.classList.remove("gold-btn");
   btn.classList.add("active");
+  updateFx();
 }
 
 document.addEventListener("touchstart", function initOnce() {
@@ -735,47 +830,196 @@ document.addEventListener("touchstart", function initOnce() {
   document.removeEventListener("touchstart", initOnce);
 }, { passive: true });
 
+function updateFx() {
+  if (!wetGain) return;
+  const amt = Number(document.getElementById("fxAmt").value) / 100;
+  wetGain.gain.setTargetAtTime(amt * 0.45, audioCtx.currentTime, 0.05);
+  dryGain.gain.setTargetAtTime(1 - amt * 0.35, audioCtx.currentTime, 0.05);
+  if (reverbNode) {
+    reverbNode.feedback.gain.setTargetAtTime(0.18 + amt * 0.22, audioCtx.currentTime, 0.05);
+  }
+}
+
+document.getElementById("fxAmt")?.addEventListener("input", updateFx);
+
 function midiToFreq(midi) {
   return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+function getSynthType() {
+  return document.getElementById("synthSelect")?.value || "warm";
+}
+
+function createLeadVoice(freq, startTime, duration, gainLevel) {
+  if (!audioCtx) unlockAudio();
+  const type = getSynthType();
+  const now = startTime;
+
+  const osc1 = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = "lowpass";
+
+  let attack = 0.012, decay = 0.12, sustain = 0.55, release = 0.28;
+  let detune = 6;
+  let filterStart = 4200, filterEnd = 1800;
+
+  if (type === "epiano") {
+    osc1.type = "triangle";
+    osc2.type = "sine";
+    osc2.frequency.value = freq * 2;
+    detune = 4;
+    attack = 0.008; decay = 0.22; sustain = 0.35; release = 0.45;
+    filterStart = 3800; filterEnd = 1200;
+  } else if (type === "soft") {
+    osc1.type = "sine";
+    osc2.type = "triangle";
+    osc2.frequency.value = freq * 1.002;
+    detune = 2;
+    attack = 0.04; decay = 0.2; sustain = 0.5; release = 0.5;
+    filterStart = 2400; filterEnd = 900;
+  } else if (type === "bright") {
+    osc1.type = "sawtooth";
+    osc2.type = "square";
+    osc2.frequency.value = freq * 2;
+    detune = 8;
+    attack = 0.006; decay = 0.1; sustain = 0.45; release = 0.22;
+    filterStart = 6500; filterEnd = 2800;
+  } else if (type === "brass") {
+    osc1.type = "sawtooth";
+    osc2.type = "sawtooth";
+    osc2.detune.value = 8;
+    detune = 5;
+    attack = 0.05; decay = 0.15; sustain = 0.6; release = 0.35;
+    filterStart = 2800; filterEnd = 1400;
+  } else { // warm
+    osc1.type = "triangle";
+    osc2.type = "sine";
+    osc2.frequency.value = freq * 2;
+    detune = 5;
+    attack = 0.015; decay = 0.14; sustain = 0.5; release = 0.32;
+    filterStart = 3600; filterEnd = 1600;
+  }
+
+  osc1.frequency.setValueAtTime(freq, now);
+  osc1.detune.setValueAtTime(-detune / 2, now);
+  if (type !== "brass") {
+    osc2.frequency.setValueAtTime(freq * (type === "soft" ? 1.002 : 2), now);
+  } else {
+    osc2.frequency.setValueAtTime(freq, now);
+  }
+  osc2.detune.setValueAtTime(detune / 2, now);
+
+  filter.frequency.setValueAtTime(filterStart, now);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(200, filterEnd), now + attack + decay);
+  filter.Q.value = 0.9;
+
+  const peak = gainLevel;
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(peak, now + attack);
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak * sustain), now + attack + decay);
+  gain.gain.setValueAtTime(Math.max(0.0002, peak * sustain), now + duration);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + release);
+
+  osc1.connect(filter);
+  osc2.connect(filter);
+  filter.connect(gain);
+  gain.connect(dryGain);
+  gain.connect(reverbNode.delay);
+
+  osc1.start(now);
+  osc2.start(now);
+  osc1.stop(now + duration + release + 0.05);
+  osc2.stop(now + duration + release + 0.05);
 }
 
 function playTone(midi, startTime, duration, gainLevel = 0.16) {
   if (!audioCtx) unlockAudio();
   if (audioCtx.state === "suspended") audioCtx.resume();
 
-  // Keep voicings in clear treble/midrange (C4 = 60 and above) so mobile speakers reproduce them cleanly
-  let adjustedMidi = midi;
-  while (adjustedMidi < 57) adjustedMidi += 12;
+  let adjusted = midi;
+  while (adjusted < 55) adjusted += 12;
+  while (adjusted > 88) adjusted -= 12;
 
-  const freq = midiToFreq(adjustedMidi);
-  const osc1 = audioCtx.createOscillator();
-  const osc2 = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-
-  osc1.type = "triangle";
-  osc2.type = "sine";
-  osc1.frequency.setValueAtTime(freq, startTime);
-  osc2.frequency.setValueAtTime(freq * 2, startTime); // subtle 2nd harmonic warmth
-
-  const subGain = audioCtx.createGain();
-  subGain.gain.setValueAtTime(0.28, startTime);
-
-  gain.gain.setValueAtTime(0.0001, startTime);
-  gain.gain.linearRampToValueAtTime(gainLevel, startTime + 0.02);
-  gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
-
-  osc1.connect(gain);
-  osc2.connect(subGain);
-  subGain.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc1.start(startTime);
-  osc2.start(startTime);
-  osc1.stop(startTime + duration + 0.03);
-  osc2.stop(startTime + duration + 0.03);
+  createLeadVoice(midiToFreq(adjusted), startTime, duration, gainLevel);
 }
 
-function playChord(midis, startTime, duration, gainLevel = 0.09) {
+function playBass(midi, startTime, duration, gainLevel) {
+  if (!audioCtx) unlockAudio();
+  const bassMul = (Number(document.getElementById("bassVol")?.value) || 55) / 100;
+  if (bassMul < 0.02) return;
+
+  let m = midi;
+  while (m > 48) m -= 12;
+  while (m < 28) m += 12;
+
+  const freq = midiToFreq(m);
+  const osc = audioCtx.createOscillator();
+  const oscSub = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  const filter = audioCtx.createBiquadFilter();
+
+  osc.type = "triangle";
+  oscSub.type = "sine";
+  osc.frequency.setValueAtTime(freq, startTime);
+  oscSub.frequency.setValueAtTime(freq * 0.5, startTime);
+
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(380, startTime);
+  filter.frequency.exponentialRampToValueAtTime(160, startTime + 0.15);
+  filter.Q.value = 1.2;
+
+  const peak = gainLevel * bassMul * 0.55;
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.linearRampToValueAtTime(peak, startTime + 0.02);
+  gain.gain.exponentialRampToValueAtTime(peak * 0.45, startTime + 0.12);
+  gain.gain.setValueAtTime(peak * 0.4, startTime + duration * 0.7);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+  osc.connect(filter);
+  oscSub.connect(filter);
+  filter.connect(gain);
+  gain.connect(dryGain);
+  gain.connect(reverbNode.delay);
+
+  osc.start(startTime);
+  oscSub.start(startTime);
+  osc.stop(startTime + duration + 0.05);
+  oscSub.stop(startTime + duration + 0.05);
+}
+
+function playHat(startTime, open = false) {
+  if (!audioCtx) unlockAudio();
+  const hatMul = (Number(document.getElementById("hatVol")?.value) || 40) / 100;
+  if (hatMul < 0.02) return;
+
+  const bufferSize = audioCtx.sampleRate * 0.08;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, open ? 1.2 : 3.5);
+  }
+
+  const noise = audioCtx.createBufferSource();
+  noise.buffer = buffer;
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = "highpass";
+  filter.frequency.value = open ? 6000 : 9000;
+  const gain = audioCtx.createGain();
+  const peak = (open ? 0.12 : 0.07) * hatMul;
+  gain.gain.setValueAtTime(peak, startTime);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + (open ? 0.09 : 0.035));
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(dryGain);
+
+  noise.start(startTime);
+  noise.stop(startTime + 0.1);
+}
+
+function playChord(midis, startTime, duration, gainLevel = 0.08) {
   midis.forEach(m => playTone(m, startTime, duration, gainLevel));
 }
 
@@ -784,9 +1028,15 @@ function getBeatSec() {
   return 60 / bpm;
 }
 
+function swingOffset(stepIndex, beatSec) {
+  // Even 8ths = 0; swing delays the "and" by ~33% of the 8th
+  if (!swingOn || stepIndex % 2 === 0) return 0;
+  return beatSec * 0.33 * 0.5; // delay relative to straight 8th spacing
+}
+
 function getScaleMidis(scaleObj) {
   const domRoot = getDominantRoot();
-  const baseMidi = 60 + domRoot; // C4..B4
+  const baseMidi = 60 + domRoot;
   return scaleObj.intervals.map((iv, idx) => {
     let m = baseMidi + iv;
     if (idx > 0 && m <= baseMidi) m += 12;
@@ -796,24 +1046,67 @@ function getScaleMidis(scaleObj) {
 
 function getDomChordMidis() {
   const d = 60 + getDominantRoot();
-  return [d, d + 4, d + 10, d + 13]; // Root, 3, b7, b9
+  return [d, d + 4, d + 10, d + 13];
 }
 
 function getTonicChordMidis() {
   const t = 60 + targetTonic;
-  return [t, t + 4, t + 7, t + 11]; // Root, 3, 5, 7
+  return [t, t + 4, t + 7, t + 11];
+}
+
+function getDominantRoot() {
+  return (targetTonic + 7) % 12;
+}
+
+function noteName(pc) {
+  return NOTE_NAMES_FLAT[((pc % 12) + 12) % 12];
+}
+
+function toggleSwing() {
+  swingOn = !swingOn;
+  const btn = document.getElementById("swingBtn");
+  btn.textContent = swingOn ? "Swing On" : "Swing Off";
+  btn.classList.toggle("swing-on", swingOn);
+}
+
+// Schedule hats for a stretch of time (8th notes with optional swing)
+function scheduleHats(startTime, totalBeats, beatSec) {
+  const steps = Math.ceil(totalBeats * 2);
+  for (let i = 0; i < steps; i++) {
+    const t = startTime + i * (beatSec * 0.5) + swingOffset(i, beatSec);
+    playHat(t, i % 4 === 2); // slightly more open on the "and" of 2
+  }
+}
+
+// Simple bass pattern: root on 1, 5th or root on 3, walking feel
+function scheduleBassPattern(rootMidi, startTime, bars, beatSec, isDominant = true) {
+  const fifth = rootMidi + 7;
+  for (let bar = 0; bar < bars; bar++) {
+    const t0 = startTime + bar * beatSec * 2;
+    playBass(rootMidi, t0, beatSec * 0.9, 0.22);
+    playBass(fifth, t0 + beatSec * 0.5 + swingOffset(1, beatSec), beatSec * 0.4, 0.16);
+    playBass(rootMidi, t0 + beatSec + swingOffset(2, beatSec), beatSec * 0.45, 0.18);
+    playBass(isDominant ? rootMidi + 10 : rootMidi + 4, t0 + beatSec * 1.5 + swingOffset(3, beatSec), beatSec * 0.35, 0.14);
+  }
 }
 
 function playScaleOnly() {
   unlockAudio();
+  updateFx();
   const sc = SCALES[selectedScaleIdx];
   const midis = getScaleMidis(sc);
   const beat = getBeatSec() * 0.55;
-  const now = audioCtx.currentTime + 0.04;
+  const now = audioCtx.currentTime + 0.05;
+  const totalDur = midis.length * beat;
+
+  scheduleHats(now, totalDur / getBeatSec(), getBeatSec());
+  const dom = 36 + getDominantRoot();
+  scheduleBassPattern(dom, now, Math.max(1, Math.ceil(totalDur / (getBeatSec() * 2))), getBeatSec(), true);
 
   midis.forEach((m, i) => {
-    playTone(m, now + i * beat, beat * 0.92, 0.18);
-    highlightVisualPitch(m % 12, i * beat * 1000, beat * 850);
+    const t = now + i * beat + swingOffset(i, beat * 2);
+    playTone(m, t, beat * 0.88, 0.17);
+    highlightVisualPitch(m % 12, (t - now) * 1000, beat * 800);
   });
 }
 
@@ -823,45 +1116,60 @@ function playCurrentScale() {
 
 function playSelectedScaleResolution(idx) {
   unlockAudio();
+  updateFx();
   const sc = SCALES[idx];
   const midis = getScaleMidis(sc);
-  const beat = getBeatSec() * 0.52;
+  const beat = getBeatSec() * 0.5;
   const now = audioCtx.currentTime + 0.05;
+  const scaleDur = midis.length * beat;
+  const totalBeats = (scaleDur + beat * 2.4) / getBeatSec();
 
-  // Dominant backing shell
-  playChord(getDomChordMidis(), now, midis.length * beat + 0.1, 0.065);
+  playChord(getDomChordMidis(), now, scaleDur + 0.08, 0.055);
+  scheduleHats(now, totalBeats, getBeatSec());
+  scheduleBassPattern(36 + getDominantRoot(), now, 1, getBeatSec(), true);
 
   midis.forEach((m, i) => {
-    playTone(m, now + i * beat, beat * 0.9, 0.17);
-    highlightVisualPitch(m % 12, i * beat * 1000, beat * 850);
+    const t = now + i * beat + swingOffset(i, beat * 2);
+    playTone(m, t, beat * 0.88, 0.16);
+    highlightVisualPitch(m % 12, (t - now) * 1000, beat * 800);
   });
 
-  // Resolve to target tonic note + Imaj7 chord
-  const resolveTime = now + midis.length * beat + 0.05;
+  const resolveTime = now + scaleDur + 0.06;
   const tonicMidi = 60 + targetTonic + (60 + targetTonic < midis[midis.length - 1] ? 12 : 0);
-  playTone(tonicMidi, resolveTime, beat * 2.2, 0.2);
-  playChord(getTonicChordMidis(), resolveTime, beat * 2.4, 0.09);
-  highlightVisualPitch(targetTonic, (midis.length * beat + 0.05) * 1000, beat * 2000);
+  playTone(tonicMidi, resolveTime, beat * 2.1, 0.19);
+  playChord(getTonicChordMidis(), resolveTime, beat * 2.3, 0.08);
+  playBass(36 + targetTonic, resolveTime, beat * 2.2, 0.2);
+  highlightVisualPitch(targetTonic, (resolveTime - now) * 1000, beat * 1800);
 }
 
 function playDiatonicDemo() {
   unlockAudio();
+  updateFx();
   const dom = getDominantRoot();
-  const majorIntervals = [0, 2, 4, 5, 7, 9, 10]; // Mixolydian
+  const majorIntervals = [0, 2, 4, 5, 7, 9, 10];
   const baseMidi = 60 + dom;
   const midis = majorIntervals.map(iv => baseMidi + iv);
-  const beat = getBeatSec() * 0.52;
+  const beat = getBeatSec() * 0.5;
   const now = audioCtx.currentTime + 0.05;
+  const scaleDur = midis.length * beat;
 
-  playChord([baseMidi, baseMidi + 4, baseMidi + 7, baseMidi + 10], now, midis.length * beat, 0.065);
-  midis.forEach((m, i) => playTone(m, now + i * beat, beat * 0.9, 0.17));
+  playChord([baseMidi, baseMidi + 4, baseMidi + 7, baseMidi + 10], now, scaleDur, 0.055);
+  scheduleHats(now, (scaleDur + beat * 2.4) / getBeatSec(), getBeatSec());
+  scheduleBassPattern(36 + dom, now, 1, getBeatSec(), true);
 
-  const resTime = now + midis.length * beat + 0.05;
-  playChord(getTonicChordMidis(), resTime, beat * 2.4, 0.09);
+  midis.forEach((m, i) => {
+    const t = now + i * beat + swingOffset(i, beat * 2);
+    playTone(m, t, beat * 0.88, 0.16);
+  });
+
+  const resTime = now + scaleDur + 0.05;
+  playChord(getTonicChordMidis(), resTime, beat * 2.3, 0.08);
+  playBass(36 + targetTonic, resTime, beat * 2.2, 0.2);
 }
 
 function playTurnaround() {
   unlockAudio();
+  updateFx();
   const beat = getBeatSec();
   const now = audioCtx.currentTime + 0.05;
   const iiRoot = 60 + ((targetTonic + 2) % 12);
@@ -872,24 +1180,36 @@ function playTurnaround() {
   const sc = SCALES[scIdx];
   const scMidis = getScaleMidis(sc);
 
-  // Bar 1: ii7
-  playChord([iiRoot, iiRoot + 3, iiRoot + 7, iiRoot + 10], now, beat * 1.9, 0.08);
-  [0, 2, 3, 7].forEach((iv, k) => playTone(iiRoot + iv, now + k * (beat * 0.45), beat * 0.42, 0.15));
+  scheduleHats(now, 8, beat);
 
-  // Bar 2: V7alt + Convergent Scale
+  // Bar 1: ii7
+  playChord([iiRoot, iiRoot + 3, iiRoot + 7, iiRoot + 10], now, beat * 1.85, 0.07);
+  playBass(36 + ((targetTonic + 2) % 12), now, beat * 1.8, 0.2);
+  [0, 3, 7, 10].forEach((iv, k) => {
+    const t = now + k * (beat * 0.45) + swingOffset(k, beat);
+    playTone(iiRoot + iv, t, beat * 0.4, 0.14);
+  });
+
+  // Bar 2: V7 + scale
   const b2 = now + beat * 2;
-  playChord(getDomChordMidis(), b2, beat * 1.9, 0.075);
-  const step = (beat * 1.9) / scMidis.length;
-  scMidis.forEach((m, k) => playTone(m, b2 + k * step, step * 0.9, 0.16));
+  playChord(getDomChordMidis(), b2, beat * 1.85, 0.065);
+  playBass(36 + getDominantRoot(), b2, beat * 1.8, 0.19);
+  const step = (beat * 1.85) / scMidis.length;
+  scMidis.forEach((m, k) => {
+    const t = b2 + k * step + swingOffset(k, step * 2);
+    playTone(m, t, step * 0.88, 0.15);
+  });
 
   // Bar 3: Imaj7
   const b3 = now + beat * 4;
-  playChord(getTonicChordMidis(), b3, beat * 1.9, 0.095);
-  playTone(iRoot + 12, b3, beat * 1.6, 0.18);
+  playChord(getTonicChordMidis(), b3, beat * 1.85, 0.09);
+  playBass(36 + targetTonic, b3, beat * 1.8, 0.2);
+  playTone(iRoot + 12, b3, beat * 1.5, 0.17);
 
-  // Bar 4: I6 settle
+  // Bar 4: I6
   const b4 = now + beat * 6;
-  playChord([iRoot, iRoot + 4, iRoot + 7, iRoot + 9], b4, beat * 1.9, 0.085);
+  playChord([iRoot, iRoot + 4, iRoot + 7, iRoot + 9], b4, beat * 1.85, 0.08);
+  playBass(36 + targetTonic, b4, beat * 1.8, 0.18);
 
   [0, 1, 2, 3].forEach(bar => {
     setTimeout(() => {
@@ -905,17 +1225,30 @@ function playTurnaround() {
 
 function playCadenzaChain(idxA, idxB) {
   unlockAudio();
-  const beat = getBeatSec() * 0.42;
+  updateFx();
+  const beat = getBeatSec() * 0.4;
   const now = audioCtx.currentTime + 0.05;
   const mA = getScaleMidis(SCALES[idxA]);
   const mB = getScaleMidis(SCALES[idxB]);
+  const totalSteps = mA.length + mB.length;
+  const totalDur = totalSteps * beat + beat * 3;
 
-  playChord(getDomChordMidis(), now, (mA.length + mB.length) * beat, 0.065);
-  mA.forEach((m, i) => playTone(m, now + i * beat, beat * 0.9, 0.16));
-  mB.forEach((m, i) => playTone(m, now + (mA.length + i) * beat, beat * 0.9, 0.17));
+  playChord(getDomChordMidis(), now, totalSteps * beat, 0.055);
+  scheduleHats(now, totalDur / getBeatSec(), getBeatSec());
+  scheduleBassPattern(36 + getDominantRoot(), now, Math.ceil(totalSteps * beat / (getBeatSec() * 2)), getBeatSec(), true);
 
-  const res = now + (mA.length + mB.length) * beat + 0.06;
-  playChord(getTonicChordMidis(), res, beat * 3, 0.1);
+  mA.forEach((m, i) => {
+    const t = now + i * beat + swingOffset(i, beat * 2);
+    playTone(m, t, beat * 0.88, 0.15);
+  });
+  mB.forEach((m, i) => {
+    const t = now + (mA.length + i) * beat + swingOffset(mA.length + i, beat * 2);
+    playTone(m, t, beat * 0.88, 0.16);
+  });
+
+  const res = now + totalSteps * beat + 0.06;
+  playChord(getTonicChordMidis(), res, beat * 2.8, 0.09);
+  playBass(36 + targetTonic, res, beat * 2.6, 0.2);
 }
 
 function highlightVisualPitch(pc, delayMs, durMs) {
@@ -969,23 +1302,23 @@ function renderCircleSvg() {
   const tName = noteName(targetTonic);
   const dName = noteName(getDominantRoot());
 
-  let html = `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="#2c3648" stroke-dasharray="4 4" />`;
+  let html = `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="#2e3a4f" stroke-dasharray="4 4" />`;
 
   SCALES.forEach((sc, idx) => {
     const angle = (idx / SCALES.length) * Math.PI * 2 - Math.PI / 2;
     const x = cx + rOuter * Math.cos(angle);
     const y = cy + rOuter * Math.sin(angle);
     const isSel = idx === selectedScaleIdx;
-    html += `<line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="${isSel ? '#f5b942' : '#263042'}" stroke-width="${isSel ? 2.2 : 1}" />`;
+    html += `<line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="${isSel ? '#f0b429' : '#243044'}" stroke-width="${isSel ? 2.2 : 1}" />`;
     html += `<g style="cursor:pointer" onclick="selectScale(${idx}); playCurrentScale();">
-      <circle cx="${x}" cy="${y}" r="15" fill="${isSel ? '#f5b942' : '#1f2735'}" stroke="${isSel ? '#fff' : '#4da3ff'}" stroke-width="1.5" />
-      <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${isSel ? '#111' : '#e8edf5'}">${sc.id}</text>
+      <circle cx="${x}" cy="${y}" r="15" fill="${isSel ? '#f0b429' : '#1c2433'}" stroke="${isSel ? '#fff' : '#5eb0ff'}" stroke-width="1.5" />
+      <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${isSel ? '#111' : '#eef2f8'}">${sc.id}</text>
     </g>`;
   });
 
-  html += `<circle cx="${cx}" cy="${cy}" r="${rInner}" fill="#171d27" stroke="#f5b942" stroke-width="3" />`;
-  html += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="16" font-weight="800" fill="#f5b942">${tName} Maj</text>`;
-  html += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" fill="#98a4b8">via ${dName}7alt</text>`;
+  html += `<circle cx="${cx}" cy="${cy}" r="${rInner}" fill="#141a24" stroke="#f0b429" stroke-width="3" />`;
+  html += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="16" font-weight="800" fill="#f0b429">${tName} Maj</text>`;
+  html += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" fill="#8b9bb4">via ${dName}7alt</text>`;
   svg.innerHTML = html;
 }
 
@@ -1058,7 +1391,7 @@ function renderPiano() {
     const isTonic = pc === targetTonic;
     const inScale = scalePcs.has(pc);
     const cls = `${isBlack ? 'key-black' : 'key-white'} ${inScale ? 'in-scale' : ''} ${isTonic ? 'is-tonic' : ''}`;
-    html += `<div class="${cls}" data-pc="${pc}" onclick="playTone(${m}, audioCtx ? audioCtx.currentTime : 0, 0.45, 0.18)">${noteName(pc)}</div>`;
+    html += `<div class="${cls}" data-pc="${pc}" onclick="playTone(${m}, audioCtx ? audioCtx.currentTime : 0, 0.4, 0.17)">${noteName(pc)}</div>`;
   }
   board.innerHTML = html;
 }
@@ -1070,7 +1403,7 @@ function renderFretboard() {
   const [minFret, maxFret] = posRange;
 
   const tunings = {
-    standard: [64, 59, 55, 50, 45, 40], // high E to low E
+    standard: [64, 59, 55, 50, 45, 40],
     dropd: [64, 59, 55, 50, 45, 38],
     fourths: [65, 60, 55, 50, 45, 40]
   };
@@ -1095,7 +1428,7 @@ function renderFretboard() {
       const inScale = scalePcs.has(pc);
       const cls = `fret-dot ${inScale ? 'in-scale' : ''} ${isTonic ? 'is-tonic' : ''}`;
       row += `<td class="${f === 0 ? 'nut' : ''}">
-        <span class="${cls}" data-pc="${pc}" onclick="playTone(${midi}, audioCtx ? audioCtx.currentTime : 0, 0.45, 0.18)">${noteName(pc)}</span>
+        <span class="${cls}" data-pc="${pc}" onclick="playTone(${midi}, audioCtx ? audioCtx.currentTime : 0, 0.4, 0.17)">${noteName(pc)}</span>
       </td>`;
     }
     row += "</tr>";
