@@ -258,14 +258,23 @@
   }
   svg#gravitySvg { width: 100%; max-width: 420px; height: auto; }
   svg#gravitySvg g.node { cursor: pointer; }
+  .circle-nav { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .circle-nav button { width: 40px; height: 34px; padding: 0; font-size: 0.8rem; }
+  .circle-nav span { min-width: 56px; text-align: center; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
   svg#gravitySvg g.node:hover circle { stroke: #fff; }
   .scale-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 9px;
-    max-height: 340px;
+    max-height: 360px;
     overflow-y: auto;
-    padding-right: 4px;
+    padding: 10px;
+    background: #0f141c;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    scroll-padding: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-soft) transparent;
   }
   .scale-item {
     background: var(--surface-2);
@@ -275,7 +284,7 @@
     cursor: pointer;
     transition: all 0.15s ease;
   }
-  .scale-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .scale-item:hover { border-color: var(--accent); background: var(--surface-3); }
   .scale-item.selected { border-color: var(--gold); background: rgba(240, 180, 41, 0.1); box-shadow: 0 0 0 1px var(--gold-soft); }
   .scale-item .num { font-weight: 800; color: var(--gold); font-size: 0.8rem; }
   .scale-item .title { font-weight: 600; font-size: 0.88rem; margin: 2px 0; }
@@ -482,7 +491,7 @@
     <button class="nav-btn" data-chap="chap3" onclick="showChapter('chap3')">3. The 24 Convergent Scales</button>
     <button class="nav-btn" data-chap="chap4" onclick="showChapter('chap4')">4. Turnarounds &amp; Cadenzas</button>
     <button class="nav-btn" data-chap="chap5" onclick="showChapter('chap5')">5. Printable Reference Chart</button>
-    <div class="toc-hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> change chapter<br><kbd>Esc</kbd> stop &middot; <kbd>M</kbd> mute &middot; <kbd>L</kbd> loop</div>
+    <div class="toc-hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> change chapter<br>(in Ch. 2 they move around the circle)<br><kbd>Esc</kbd> stop &middot; <kbd>M</kbd> mute &middot; <kbd>L</kbd> loop</div>
   </nav>
 
   <main>
@@ -576,7 +585,12 @@
         <div class="grid-2">
           <div class="circle-wrap">
             <svg id="gravitySvg" viewBox="0 0 420 420" role="img" aria-label="Circle of gravities"></svg>
-            <small style="color:var(--muted); margin-top:6px;">Click any outer scale node (1–24) to audition</small>
+            <div class="circle-nav">
+              <button onclick="stepCircle(-1)" aria-label="Previous scale on the circle" title="Previous scale (←)">&#9664;</button>
+              <span id="circlePos">1 / 24</span>
+              <button onclick="stepCircle(1)" aria-label="Next scale on the circle" title="Next scale (→)">&#9654;</button>
+            </div>
+            <small style="color:var(--muted); margin-top:6px; text-align:center;">Click a node, or use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move around the circle.<br><kbd>Space</kbd> replays the current scale.</small>
           </div>
           <div class="card inset">
             <span class="badge gold" id="circleScaleBadge">Scale #1</span>
@@ -1844,8 +1858,10 @@ function toggleLoop() { S.loop = !S.loop; updateLoopBtn(); saveSettings(); }
 function onKey(e) {
   const tag = (e.target.tagName || "").toLowerCase();
   if (tag === "input" || tag === "select" || tag === "textarea" || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === "ArrowRight") { goChapter(1); e.preventDefault(); }
-  else if (e.key === "ArrowLeft") { goChapter(-1); e.preventDefault(); }
+  const onCircle = currentChapter === "chap2";
+  if (e.key === "ArrowRight") { onCircle ? stepCircle(1) : goChapter(1); e.preventDefault(); }
+  else if (e.key === "ArrowLeft") { onCircle ? stepCircle(-1) : goChapter(-1); e.preventDefault(); }
+  else if (e.key === " " && onCircle && tag !== "button") { playCurrentScale(); e.preventDefault(); }
   else if (e.key === "Escape") stopAll();
   else if (e.key === "m" || e.key === "M") toggleMute();
   else if (e.key === "l" || e.key === "L") toggleLoop();
@@ -1870,6 +1886,13 @@ function showChapter(id, scroll = true) {
   if (scroll) { try { history.replaceState(null, "", "#" + id); } catch (e) {} }
   S.chapter = id; saveSettings();
   if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Move clockwise (+1) or counter-clockwise (-1) around the Circle of Gravities, wrapping 24 → 1
+function stepCircle(delta) {
+  const n = SCALES.length;
+  selectScale((selectedScaleIdx + delta + n) % n);
+  playCurrentScale();
 }
 
 function goChapter(delta) {
@@ -1984,6 +2007,7 @@ function selectScale(idx) {
   const sym = domSymbol(sc);
 
   $("circleScaleBadge").textContent = `Scale #${sc.id}`;
+  $("circlePos").textContent = `${sc.id} / ${SCALES.length}`;
   $("circleFamilyBadge").textContent = sc.family;
   $("circleScaleTitle").textContent = sc.name;
   $("circleScaleDesc").textContent = sc.desc;
