@@ -136,6 +136,11 @@
   .icon-btn { padding: 4px 6px; background: transparent; border: none; display: inline-flex; align-items: center; color: var(--text); }
   .icon-btn:hover:not(:disabled) { background: transparent; color: var(--accent); }
   .icon-btn svg { width: 18px; height: 18px; }
+  .loop-toggle { display: inline-flex; align-items: center; gap: 6px; }
+  .loop-toggle svg { width: 16px; height: 16px; }
+  .loop-toggle.toggle-on svg { animation: spin 2.4s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .scale-item:active { transform: scale(0.98); }
   .stop-btn.live { background: var(--red-soft); border-color: var(--red); color: var(--red); animation: pulse 1.4s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,107,107,0.35); } 50% { box-shadow: 0 0 0 5px rgba(255,107,107,0); } }
 
@@ -372,7 +377,11 @@
   .fret-dot.playing { background: var(--green) !important; color: #06140d; transform: scale(1.15); }
 
   /* ---------- Turnaround ---------- */
-  .turnaround-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 12px 0; }
+  .ta-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .ta-controls select { max-width: 100%; min-width: 0; }
+  .ta-hint { margin: 0 0 4px 0; font-size: 0.8rem; color: var(--muted); }
+  .ta-hint[hidden] { display: none; }
+  .turnaround-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 6px 0; padding-top: 4px; }
   @media (max-width: 680px) { .turnaround-bars { grid-template-columns: 1fr 1fr; } }
   .bar-box {
     background: var(--surface-2);
@@ -382,7 +391,7 @@
     text-align: center;
     transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
   }
-  .bar-box.active-bar { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); transform: translateY(-2px); }
+  .bar-box.active-bar { border-color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 0 0 1px var(--gold); }
   .bar-box .chord-label { font-size: 1.1rem; font-weight: 800; color: #fff; }
   .bar-box .func-label { font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
 
@@ -644,11 +653,17 @@
           to practice over it.
         </p>
 
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px;">
+        <div class="ta-controls">
           <label for="turnaroundScaleSelect"><strong>Bar 2 Dominant Scale:</strong></label>
           <select id="turnaroundScaleSelect"></select>
           <button class="primary" onclick="playTurnaround()">&#9654; Play 4-Bar ii&ndash;V&ndash;I</button>
+          <button id="taLoopBtn" class="loop-toggle" onclick="toggleLoop()" aria-pressed="false" title="Repeat the progression until you press Stop (L)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            <span>Loop Progression: Off</span>
+          </button>
+          <button onclick="stopAll()">&#9632; Stop</button>
         </div>
+        <p id="taLoopHint" class="ta-hint" hidden>Loop is on. You can switch the Bar 2 scale or key while it plays, and the change comes in at the top of the next pass.</p>
 
         <div class="turnaround-bars">
           <div class="bar-box" id="bar0">
@@ -1361,9 +1376,10 @@ function swingWarp(b) {
 }
 const beatTime = b => T.anchorTime + (b - T.anchorBeat) * 60 / T.bpm;
 
-function startPattern(p, label) {
+function startPattern(p, label, rebuild) {
   if (!ensureAudio()) return;
   stopAll();
+  T.rebuild = rebuild || null;
   T.events = p.events.slice().sort((a, b) => a.b - b.b);
   T.length = p.length;
   T.loopable = p.loopable !== false;
@@ -1385,7 +1401,17 @@ function tick() {
   let guard = 0;
   while (T.playing && guard++ < 500) {
     if (T.idx >= T.events.length) {
-      if (looping() && T.events.length) { T.offset += T.length; T.idx = 0; continue; }
+      if (looping() && T.events.length) {
+        T.offset += T.length; T.idx = 0;
+        if (T.rebuild) { // pick up scale/key changes at the top of each pass
+          const np = T.rebuild();
+          T.events = np.p.events.slice().sort((a, b) => a.b - b.b);
+          T.length = np.p.length;
+          T.label = np.label;
+          setPlayingUI(true);
+        }
+        continue;
+      }
       break;
     }
     const ev = T.events[T.idx];
@@ -1618,6 +1644,11 @@ function playScaleOnly() {
 }
 
 function playTurnaround() {
+  const first = buildTurnaround();
+  startPattern(first.p, first.label, buildTurnaround);
+}
+
+function buildTurnaround() {
   const scIdx = Number($("turnaroundScaleSelect").value) || 0;
   const sc = SCALES[scIdx];
   const g = domGuide(sc.intervals);
@@ -1648,7 +1679,7 @@ function playTurnaround() {
   addDrums(p, 0, 4);
   for (let i = 0; i < 4; i++) p.events.push({ k: "bar", b: i * 4, d: 4, i });
   p.length = 16;
-  startPattern(p, `ii–V–I with Scale #${sc.id}`);
+  return { p, label: `ii–V–I with Scale #${sc.id}` };
 }
 
 function playCadenzaChain(idxA, idxB) {
@@ -1678,6 +1709,25 @@ function playCadenzaChain(idxA, idxB) {
   addFinalDrums(p, domBars);
   p.length = (domBars + 1) * 4;
   startPattern(p, `Cadenza: #${a.id} → #${b.id} → ${noteName(S.tonic)}maj7`);
+}
+
+// Short, dry UI "tick" for selecting a scale box (bypasses the band mix and room)
+function uiClick() {
+  if (!ensureAudio()) return;
+  const ctx = A.ctx, t = ctx.currentTime + 0.002;
+  const nz = ctx.createBufferSource(); nz.buffer = A.noise;
+  const bp = filt("bandpass", 3200, 2.5);
+  const ng = ctx.createGain();
+  ng.gain.setValueAtTime(0.35, t); ng.gain.exponentialRampToValueAtTime(0.0005, t + 0.025);
+  const o = osc("sine", 1700, t);
+  o.frequency.exponentialRampToValueAtTime(900, t + 0.04);
+  const og = ctx.createGain();
+  og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.18, t + 0.002);
+  og.gain.exponentialRampToValueAtTime(0.0005, t + 0.05);
+  nz.connect(bp); bp.connect(ng); ng.connect(A.master);
+  o.connect(og); og.connect(A.master);
+  nz.start(t, Math.random()); nz.stop(t + 0.04);
+  o.start(t); o.stop(t + 0.06);
 }
 
 function auditionNote(midi) {
@@ -1727,6 +1777,14 @@ function updateLoopBtn() {
   const btn = $("loopBtn");
   btn.textContent = S.loop ? "Loop On" : "Loop Off";
   btn.classList.toggle("toggle-on", S.loop);
+  const ta = $("taLoopBtn");
+  if (ta) {
+    ta.classList.toggle("toggle-on", S.loop);
+    ta.setAttribute("aria-pressed", String(S.loop));
+    ta.querySelector("span").textContent = "Loop Progression: " + (S.loop ? "On" : "Off");
+  }
+  const hint = $("taLoopHint");
+  if (hint) hint.hidden = !S.loop;
 }
 
 function setPlayingUI(on) {
@@ -1910,7 +1968,7 @@ function renderScaleGrid() {
   $("scaleGrid").innerHTML = filtered.map(sc => {
     const idx = sc.id - 1;
     const notes = sc.intervals.map(iv => noteName(dom + iv)).join(" - ");
-    return `<div class="scale-item ${idx === selectedScaleIdx ? "selected" : ""}" onclick="selectScale(${idx})">
+    return `<div class="scale-item ${idx === selectedScaleIdx ? "selected" : ""}" onpointerdown="uiClick()" onclick="selectScale(${idx})">
       <div class="num">Scale #${sc.id}</div>
       <div class="title">${sc.name}</div>
       <div class="fam">${sc.family} &bull; ${notes}</div>
