@@ -491,7 +491,7 @@
     <button class="nav-btn" data-chap="chap3" onclick="showChapter('chap3')">3. The 24 Convergent Scales</button>
     <button class="nav-btn" data-chap="chap4" onclick="showChapter('chap4')">4. Turnarounds &amp; Cadenzas</button>
     <button class="nav-btn" data-chap="chap5" onclick="showChapter('chap5')">5. Printable Reference Chart</button>
-    <div class="toc-hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> change chapter<br>(in Ch. 2 they move around the circle)<br><kbd>Esc</kbd> stop &middot; <kbd>M</kbd> mute &middot; <kbd>L</kbd> loop</div>
+    <div class="toc-hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> change chapter<br>(in Ch. 2 they move around the circle)<br><kbd>&uarr;</kbd> <kbd>&darr;</kbd> step through scales in Ch. 3<br><kbd>Esc</kbd> stop &middot; <kbd>M</kbd> mute &middot; <kbd>L</kbd> loop</div>
   </nav>
 
   <main>
@@ -612,6 +612,7 @@
         <h2>3. The 24 Convergent Scales Explorer</h2>
         <p>
           Filter by Dunbar’s six parent sound families, select any scale, and click individual keys or frets to hear each tone.
+          Use <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to step through the scales and <kbd>Space</kbd> to hear the selected one resolve.
         </p>
 
         <div style="display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px;" id="familyFilters"></div>
@@ -1862,6 +1863,8 @@ function onKey(e) {
   if (e.key === "ArrowRight") { onCircle ? stepCircle(1) : goChapter(1); e.preventDefault(); }
   else if (e.key === "ArrowLeft") { onCircle ? stepCircle(-1) : goChapter(-1); e.preventDefault(); }
   else if (e.key === " " && onCircle && tag !== "button") { playCurrentScale(); e.preventDefault(); }
+  else if (currentChapter === "chap3" && (e.key === "ArrowDown" || e.key === "ArrowUp")) { stepScaleGrid(e.key === "ArrowDown" ? 1 : -1); e.preventDefault(); }
+  else if (currentChapter === "chap3" && (e.key === " " || e.key === "Enter") && tag !== "button") { playCurrentScale(); e.preventDefault(); }
   else if (e.key === "Escape") stopAll();
   else if (e.key === "m" || e.key === "M") toggleMute();
   else if (e.key === "l" || e.key === "L") toggleLoop();
@@ -1893,6 +1896,25 @@ function stepCircle(delta) {
   const n = SCALES.length;
   selectScale((selectedScaleIdx + delta + n) % n);
   playCurrentScale();
+}
+
+// Step through the scale boxes shown under the current family filter (wraps at the ends)
+function stepScaleGrid(delta) {
+  const list = (activeFamily === "All" ? SCALES : SCALES.filter(s => s.family === activeFamily)).map(s => s.id - 1);
+  if (!list.length) return;
+  const pos = list.indexOf(selectedScaleIdx);
+  const next = pos === -1 ? list[delta > 0 ? 0 : list.length - 1] : list[(pos + delta + list.length) % list.length];
+  uiClick();
+  selectScale(next);
+  // keep the selected box in view inside the list without scrolling the page
+  const grid = $("scaleGrid"), el = grid.querySelector(".scale-item.selected");
+  if (el) {
+    const pad = 10;
+    const top = el.getBoundingClientRect().top - grid.getBoundingClientRect().top + grid.scrollTop;
+    const bottom = top + el.offsetHeight;
+    if (top - pad < grid.scrollTop) grid.scrollTop = top - pad;
+    else if (bottom + pad > grid.scrollTop + grid.clientHeight) grid.scrollTop = bottom + pad - grid.clientHeight;
+  }
 }
 
 function goChapter(delta) {
